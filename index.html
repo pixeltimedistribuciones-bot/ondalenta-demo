@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onda Lenta · Recording, Mixing &amp; Mastering Studio — Demo</title>
+<meta name="description" content="Fictional portfolio demo: website for an independent recording, mixing and mastering studio in Valencia, Spain.">
+<script>
+(function(){try{var t=localStorage.getItem('onda-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* =====================================================================
+   Onda Lenta — "Control room" style: warm black, VU-meter lime,
+   giant type, hairlines, near-square corners and tape grain.
+   ===================================================================== */
+:root{
+  --f-d:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-s:'Instrument Serif',Georgia,serif;
+  --f-m:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --r:3px; --wrap:1240px;
+}
+[data-theme="dark"]{
+  --bg:#0D0D0B; --bg2:#151512; --bg3:#1D1C18; --line:#2B2A25; --line2:#3D3B33;
+  --ink:#F2EEE4; --ink2:#BDB7A8; --ink3:#8A8475;
+  --acc:#C8F03C; --acc-ink:#111400; --acc-t:#C8F03C; --acc-soft:rgba(200,240,60,.12);
+  --hot:#FF5A36; --hot-t:#FF7D60; --ok:#6FD39B;
+  --shadow:0 30px 60px -30px rgba(0,0,0,.8);
+  --grain:.08; color-scheme:dark;
+}
+[data-theme="light"]{
+  --bg:#ECE8DE; --bg2:#F6F3EC; --bg3:#E1DCCF; --line:#CFC9BA; --line2:#B2AB98;
+  --ink:#15140F; --ink2:#48443A; --ink3:#6A6558;
+  --acc:#C8F03C; --acc-ink:#111400; --acc-t:#3F5C00; --acc-soft:rgba(110,150,0,.12);
+  --hot:#E0401C; --hot-t:#B3300C; --ok:#1E7A4A;
+  --shadow:0 30px 60px -34px rgba(40,30,10,.35);
+  --grain:.05; color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-d);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opacity:var(--grain);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img,svg{display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc-t);outline-offset:3px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mono{font-family:var(--f-m);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.03em;line-height:.95}
+em.s{font-family:var(--f-s);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--acc-t)}
+
+/* ---------- Aviso demo ---------- */
+.demo{background:var(--acc);color:var(--acc-ink);font:600 12px/1.4 var(--f-m);letter-spacing:.03em;padding:7px 24px;display:flex;gap:6px 16px;justify-content:center;flex-wrap:wrap;text-align:center}
+.demo a{font-weight:600;text-underline-offset:3px}
+
+/* ---------- Cabecera ---------- */
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:18px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 19px/1 var(--f-d);letter-spacing:-.02em;margin-right:auto}
+.logo svg{width:30px;height:30px}
+.logo small{display:block;white-space:nowrap;font:400 10.5px/1.2 var(--f-m);letter-spacing:.12em;color:var(--ink3);margin-top:3px}
+.nav{display:flex;gap:2px}
+.nav a{font:600 13px var(--f-m);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:var(--ink2);padding:8px 10px;border-radius:var(--r)}
+.nav a:hover{color:var(--ink);background:var(--bg3)}
+.onair{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:transparent;border-radius:var(--r);padding:7px 11px;font:600 11.5px var(--f-m);letter-spacing:.12em;color:var(--ink3)}
+.onair i{width:9px;height:9px;border-radius:50%;background:var(--line2);transition:background .2s,box-shadow .2s}
+.onair[aria-pressed="true"]{color:var(--hot-t);border-color:var(--hot)}
+.onair[aria-pressed="true"] i{background:var(--hot);box-shadow:0 0 12px var(--hot)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:44px;padding:0 18px;border-radius:var(--r);border:1px solid var(--line2);background:transparent;font:600 14px var(--f-d);text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,transform .15s}
+.btn:hover{border-color:var(--ink2)}
+.btn.acc{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.btn.acc:hover{filter:brightness(1.06)}
+.btn.sm{height:36px;padding:0 13px;font-size:13px}
+.btn svg{width:16px;height:16px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.icon-btn{width:40px;height:40px;padding:0;display:grid;place-items:center;border:1px solid var(--line2);background:transparent;border-radius:var(--r)}
+.icon-btn svg{width:18px;height:18px}
+.menu-btn{display:none}
+@media (max-width:980px){
+  .nav{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 24px 16px}
+  .nav.open{display:flex}
+  .nav a{padding:12px 4px;font-size:14px}
+  .menu-btn{display:grid}
+  .top .cta-top{display:none}
+}
+@media (max-width:520px){.onair span{display:none}}
+
+/* ---------- Hero ---------- */
+.hero{padding:56px 0 40px;border-bottom:1px solid var(--line)}
+.hero-g{display:grid;grid-template-columns:1.12fr .88fr;gap:48px;align-items:end}
+.kicker{display:flex;align-items:center;gap:10px;color:var(--ink2);margin-bottom:22px}
+.kicker::before{content:"";width:28px;height:1px;background:var(--ink3)}
+.hero h1{font-size:clamp(46px,7.4vw,108px);line-height:.9;letter-spacing:-.045em}
+.hero h1 em.s{letter-spacing:-.02em}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--ink2);max-width:36em;margin:26px 0 30px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+
+.deck{border:1px solid var(--line2);background:var(--bg2);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);position:relative}
+.deck-h{display:flex;justify-content:space-between;gap:12px;color:var(--ink3);margin-bottom:12px}
+.deck-h b{color:var(--ink);font-weight:600}
+.reels{display:flex;align-items:center;justify-content:space-between;padding:6px 18px 0;position:relative}
+.reels svg.reel{width:104px;height:104px;color:var(--ink2)}
+.reels .tape{position:absolute;left:66px;right:66px;bottom:2px;height:2px;background:linear-gradient(90deg,var(--line2),var(--ink3),var(--line2))}
+.reels .head{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:30px;height:12px;border:1px solid var(--line2);background:var(--bg3);border-radius:2px}
+.deck.playing .reel{animation:spin 2.4s linear infinite}
+.deck.playing .reel.r2{animation-duration:3.1s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scope{display:block;width:100%;height:118px;margin:22px 0 14px;border-top:1px dashed var(--line2);border-bottom:1px dashed var(--line2)}
+.deck-f{display:flex;align-items:center;gap:16px}
+.tc{font:600 28px/1 var(--f-m);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.deck-f .now{min-width:0;flex:1}
+.deck-f .now b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deck-f .now small{color:var(--ink3);font:400 11.5px var(--f-m);letter-spacing:.05em}
+.play{width:58px;height:58px;border-radius:50%;border:0;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;flex:none;transition:transform .15s}
+.play:hover{transform:scale(1.05)}
+.play svg{width:22px;height:22px}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border-top:1px solid var(--line)}
+.stat{padding:22px 20px 4px 0;border-right:1px solid var(--line);margin-right:20px}
+.stat:last-child{border-right:0}
+.stat b{display:block;font:800 clamp(34px,4vw,52px)/1 var(--f-d);letter-spacing:-.04em}
+.stat span{color:var(--ink3)}
+.hero-g>*{min-width:0}
+@media (max-width:420px){.hero h1{font-size:40px}.reels svg.reel{width:84px;height:84px}.reels .tape{left:56px;right:56px}.tc{font-size:22px}}
+@media (max-width:900px){.hero-g{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}}
+
+/* ---------- Marquesina ---------- */
+.marq{overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg2)}
+.marq-in{display:flex;width:max-content;animation:marq 38s linear infinite}
+.marq ul{display:flex;list-style:none;margin:0;padding:0}
+.marq li{font:800 clamp(28px,3.6vw,46px)/1 var(--f-d);letter-spacing:-.03em;padding:20px 0;white-space:nowrap;display:flex;align-items:center}
+.marq li::after{content:"✳";font-size:.55em;color:var(--acc-t);margin:0 28px}
+.marq li:nth-child(even){font-family:var(--f-s);font-style:italic;font-weight:400;color:var(--ink2)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- Secciones ---------- */
+.sec{padding:104px 0;border-bottom:1px solid var(--line)}
+.sec-h{display:grid;grid-template-columns:220px 1fr;gap:24px;margin-bottom:52px;align-items:start}
+.sec-h .mono{color:var(--ink3);padding-top:12px}
+.sec-h h2{font-size:clamp(38px,5.4vw,76px);letter-spacing:-.04em}
+.sec-h p{color:var(--ink2);max-width:40em;margin:18px 0 0;font-size:17px}
+@media (max-width:760px){.sec{padding:72px 0}.sec-h{grid-template-columns:1fr;gap:6px}}
+
+/* ---------- Salas ---------- */
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line2)}
+.room{padding:26px 26px 28px 0;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:16px;min-width:0}
+.room+.room{padding-left:26px}
+.room:last-child{border-right:0;padding-right:0}
+.room .plan{border:1px solid var(--line);background:var(--bg2);padding:14px;border-radius:var(--r)}
+.room .plan svg{width:100%;height:auto;color:var(--ink3)}
+.room .plan .hl{fill:var(--acc-soft);stroke:var(--acc-t)}
+.room h3{font-size:30px}
+.room h3 small{display:block;font:400 12px var(--f-m);letter-spacing:.08em;color:var(--ink3);text-transform:uppercase;margin-bottom:8px}
+.room p{margin:0;color:var(--ink2)}
+.room ul{margin:0;padding:0;list-style:none;font:400 13px/1.5 var(--f-m);color:var(--ink2)}
+.room li{padding:7px 0;border-top:1px dashed var(--line)}
+.room li::before{content:"→ ";color:var(--acc-t)}
+.room-f{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:6px}
+.price{font:600 26px/1 var(--f-m);letter-spacing:-.02em}
+.price small{font-size:12px;color:var(--ink3);letter-spacing:.04em}
+@media (max-width:900px){.rooms{grid-template-columns:1fr}.room,.room+.room{padding:26px 0;border-right:0;border-bottom:1px solid var(--line)}}
+
+/* ---------- Consola ---------- */
+.console{display:grid;grid-template-columns:.95fr 1.25fr;border:1px solid var(--line2);background:var(--bg2);border-radius:var(--r);box-shadow:var(--shadow)}
+.tracks{border-right:1px solid var(--line2);padding:8px 0}
+.tracks h3,.mixer h3{font:600 12px var(--f-m);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);padding:14px 22px 10px;margin:0;line-height:1.3}
+.tracks ol{list-style:none;margin:0;padding:0}
+.trk{width:100%;display:grid;grid-template-columns:34px 1fr 38px;align-items:center;gap:12px;padding:16px 22px;border:0;border-top:1px solid var(--line);background:transparent;text-align:left;transition:background .15s}
+.trk:hover{background:var(--bg3)}
+.trk[aria-pressed="true"]{background:var(--acc-soft)}
+.trk-n{font:600 13px var(--f-m);color:var(--ink3)}
+.trk[aria-pressed="true"] .trk-n{color:var(--acc-t)}
+.trk b{display:block;font-size:18px;letter-spacing:-.01em;line-height:1.2}
+.trk small{display:block;color:var(--ink3);font:400 11.5px/1.5 var(--f-m);letter-spacing:.03em;margin-top:3px}
+.trk-ic{width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center}
+.trk[aria-pressed="true"] .trk-ic{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.trk-ic svg{width:14px;height:14px}
+.tracks .note{padding:14px 22px 10px;color:var(--ink3);font-size:13px;border-top:1px solid var(--line);margin:0}
+
+.mixer{padding:8px 0 18px;min-width:0}
+.strips{display:flex;gap:0;padding:6px 14px 0;overflow-x:auto}
+.strip{flex:1;min-width:86px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 6px;border-right:1px solid var(--line)}
+.strip.master{border-right:0;background:var(--bg3);border-radius:var(--r)}
+.strip-l{font:600 11px var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);text-align:center;min-height:2.6em;display:flex;align-items:center}
+.fb{display:flex;align-items:stretch;gap:8px;height:170px}
+.meter{position:relative;width:9px;background:var(--bg);border:1px solid var(--line2);border-radius:2px;overflow:hidden}
+.meter i{position:absolute;inset:0;transform-origin:bottom;transform:scaleY(var(--l,0));background:linear-gradient(to top,var(--ok) 0 60%,var(--acc) 60% 85%,var(--hot) 85%);transition:transform .06s linear}
+.fader{writing-mode:vertical-lr;direction:rtl;width:26px;height:170px;margin:0;accent-color:var(--acc);cursor:pointer}
+.strip output{font:600 12px var(--f-m);color:var(--ink2);font-variant-numeric:tabular-nums}
+.ms{display:flex;gap:4px}
+.ms button{width:30px;height:26px;border:1px solid var(--line2);background:transparent;border-radius:2px;font:600 11px var(--f-m)}
+.ms button[data-k="m"][aria-pressed="true"]{background:var(--hot);border-color:var(--hot);color:#fff}
+.ms button[data-k="s"][aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.seq{display:flex;align-items:center;gap:14px;padding:16px 22px 0;flex-wrap:wrap}
+.steps{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;flex:1;min-width:220px}
+.steps i{height:12px;border:1px solid var(--line2);border-radius:1px;background:transparent}
+.steps i:nth-child(4n+1){border-color:var(--ink3)}
+.steps i.on{background:var(--acc);border-color:var(--acc)}
+.pos{font:600 12px var(--f-m);color:var(--ink3);letter-spacing:.05em;min-width:12ch}
+.mix-foot{display:flex;gap:10px;flex-wrap:wrap;padding:14px 22px 0}
+@media (max-width:900px){.console{grid-template-columns:1fr}.tracks{border-right:0;border-bottom:1px solid var(--line2)}}
+
+/* ---------- Proceso ---------- */
+.process{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line2)}
+.step{padding:24px 22px 0 0}
+.step+.step{padding-left:22px;border-left:1px solid var(--line)}
+.step .n{font:800 84px/1 var(--f-d);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.2px var(--ink3)}
+.step h3{font-size:24px;margin:16px 0 10px}
+.step p{margin:0;color:var(--ink2);font-size:15px}
+.step .t{display:inline-block;margin-top:14px;color:var(--acc-t)}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:64px}
+.person{display:flex;gap:16px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:var(--r)}
+.av{width:56px;height:56px;flex:none;display:grid;place-items:center;font:800 20px var(--f-d);background:var(--bg3);border:1px solid var(--line2);border-radius:var(--r)}
+.person:nth-child(2) .av{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.person b{display:block;font-size:17px}
+.person span{color:var(--ink3);font-size:14px}
+@media (max-width:900px){.process{grid-template-columns:1fr 1fr}.step:nth-child(3){padding-left:0;border-left:0}.step{padding-bottom:26px}.team{grid-template-columns:1fr}}
+@media (max-width:520px){.process{grid-template-columns:1fr}.step+.step{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+
+/* ---------- Presupuesto ---------- */
+.quote{display:grid;grid-template-columns:1.35fr .65fr;gap:40px;align-items:start}
+.q-form{display:grid;gap:34px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font:600 12px var(--f-m);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:14px;padding:0;display:flex;gap:10px;align-items:center}
+legend b{color:var(--ink);font-weight:600;width:24px;height:24px;display:inline-grid;place-items:center;border:1px solid var(--line2);border-radius:50%;font-size:11px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt label{display:block;height:100%;padding:14px 16px;border:1px solid var(--line2);border-radius:var(--r);cursor:pointer;transition:border-color .15s,background .15s}
+.opt label b{display:block;font-size:16px}
+.opt label span{display:block;font:400 12px var(--f-m);color:var(--ink3);margin-top:4px;letter-spacing:.02em}
+.opt input:checked+label{border-color:var(--acc-t);background:var(--acc-soft);box-shadow:inset 0 0 0 1px var(--acc-t)}
+.opt input:focus-visible+label{outline:2px solid var(--acc-t);outline-offset:3px}
+.opt input:hover+label{border-color:var(--ink3)}
+@media (max-width:620px){.opts{grid-template-columns:1fr}}
+
+.cal{border:1px solid var(--line2);border-radius:var(--r);padding:16px;background:var(--bg2)}
+.cal-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.cal-h b{font-size:17px}
+.legend-c{display:flex;gap:14px;flex-wrap:wrap;font:400 11.5px var(--f-m);color:var(--ink3)}
+.legend-c i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0}
+.dot-l{background:var(--ok)}.dot-m{background:var(--acc)}.dot-c{background:var(--line2)}
+.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+@media (max-width:560px){.cal{padding:12px}.cal-g{gap:3px}.day{font-size:13px;aspect-ratio:1}.day small{display:none}}
+.cal-g .wd{font:600 11px var(--f-m);color:var(--ink3);text-align:center;padding:4px 0}
+.day{position:relative;aspect-ratio:1.15;border:1px solid var(--line);background:var(--bg);border-radius:2px;font:600 14px var(--f-m);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:border-color .12s,background .12s}
+.day i{width:6px;height:6px;border-radius:50%}
+.day.l i{background:var(--ok)} .day.m i{background:var(--acc)} .day.c i{background:var(--line2)}
+.day small{font:400 9.5px var(--f-m);color:var(--ink3);text-transform:uppercase;letter-spacing:.04em}
+.day:not([disabled]):hover{border-color:var(--ink2)}
+.day[disabled]{opacity:.38;cursor:not-allowed;text-decoration:line-through}
+.day[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.day[aria-pressed="true"] small{color:var(--acc-ink)}
+.day[aria-pressed="true"] i{background:var(--acc-ink)}
+.cal-f{margin-top:12px;font-size:13.5px;color:var(--ink2);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.linkb{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px;color:var(--ink2);font-size:13.5px}
+
+.toggles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border:1px solid var(--line2);border-radius:var(--r);cursor:pointer}
+.tg b{display:block;font-size:15px}
+.tg span span{display:block;font:400 12px var(--f-m);color:var(--ink3);margin-top:2px}
+.tg input{appearance:none;-webkit-appearance:none;width:42px;height:24px;border-radius:12px;background:var(--line2);position:relative;flex:none;cursor:pointer;transition:background .15s;margin:0}
+.tg input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--bg);transition:transform .15s}
+.tg input:checked{background:var(--acc)}
+.tg input:checked::after{transform:translateX(18px);background:var(--acc-ink)}
+@media (max-width:620px){.toggles{grid-template-columns:1fr}}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line2);border-radius:var(--r)}
+.stepper button{width:40px;height:40px;border:0;background:transparent;font:600 18px var(--f-m)}
+.stepper button:hover{background:var(--bg3)}
+.stepper output{min-width:42px;text-align:center;font:600 16px var(--f-m)}
+.songs{display:flex;align-items:center;gap:14px;margin-top:12px;color:var(--ink2);font-size:14px;flex-wrap:wrap}
+
+.ticket{position:sticky;top:90px;background:var(--bg2);border:1px solid var(--line2);border-radius:var(--r) var(--r) 0 0;padding:22px 22px 26px;font-family:var(--f-m);font-size:13px;box-shadow:var(--shadow)}
+.ticket::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-10px;height:10px;
+  background:linear-gradient(-45deg,transparent 7px,var(--bg2) 0) 0 0/14px 10px repeat-x,linear-gradient(45deg,transparent 7px,var(--bg2) 0) 0 0/14px 10px repeat-x}
+.ticket h3{font:600 12px var(--f-m);letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--ink2)}
+.ticket .no{text-align:center;color:var(--ink3);font-size:11px;margin:6px 0 14px}
+.ticket hr{border:0;border-top:1px dashed var(--line2);margin:14px 0}
+.tl{display:flex;justify-content:space-between;gap:12px;padding:4px 0;color:var(--ink2)}
+.tl span:last-child{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl.neg span:last-child{color:var(--acc-t)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:6px}
+.tot b{font:800 38px/1 var(--f-d);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ticket .dates{color:var(--ink3);font-size:12px;line-height:1.5}
+.ticket .btn{width:100%;margin-top:18px;font-family:var(--f-d)}
+.ticket .fine{font-size:11px;color:var(--ink3);margin:12px 0 0;text-align:center;line-height:1.5}
+.barcode{height:34px;margin-top:16px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 13px);opacity:.8}
+@media (max-width:980px){.quote{grid-template-columns:1fr}.ticket{position:static}}
+
+/* ---------- Discos ---------- */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.chip{border:1px solid var(--line2);background:transparent;border-radius:99px;padding:7px 14px;font:600 12px var(--f-m);letter-spacing:.05em;text-transform:uppercase;color:var(--ink2)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip .c{opacity:.6;margin-left:4px}
+.albums{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px}
+.alb{border:0;background:none;padding:0;text-align:left;display:block;width:100%}
+.alb .cv{aspect-ratio:1;border-radius:var(--r);overflow:hidden;position:relative;box-shadow:var(--shadow);transition:transform .25s}
+.alb .cv svg{width:100%;height:100%}
+.alb .cv::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.18),transparent 55%)}
+.alb:hover .cv{transform:translateY(-4px) rotate(-1deg)}
+.alb b{display:block;font-size:17px;margin-top:12px;line-height:1.2}
+.alb span{display:block;color:var(--ink3);font:400 12px/1.5 var(--f-m);margin-top:4px}
+.empty{color:var(--ink3);padding:24px 0}
+@media (max-width:900px){.albums{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:620px){.albums{grid-template-columns:1fr 1fr}}
+
+/* ---------- Equipo ---------- */
+.gear-tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.search{position:relative;flex:1;min-width:240px;max-width:420px}
+.search input{width:100%;height:46px;border:1px solid var(--line2);background:var(--bg2);border-radius:var(--r);padding:0 14px 0 42px;outline:none}
+.search input:focus{border-color:var(--acc-t);box-shadow:0 0 0 3px var(--acc-soft)}
+.search svg{position:absolute;left:14px;top:14px;width:18px;height:18px;color:var(--ink3)}
+.gear-tools .chips{margin:0}
+.gcount{font:400 12px var(--f-m);color:var(--ink3);margin-left:auto}
+.gear{border-top:1px solid var(--line2)}
+.g-row{display:grid;grid-template-columns:170px 1fr 1fr;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.g-row .mono{color:var(--acc-t);font-size:11px}
+.g-row b{font-size:17px;font-weight:600}
+.g-row span{color:var(--ink2);font-size:14.5px}
+mark{background:var(--acc);color:var(--acc-ink);padding:0 2px;border-radius:2px}
+@media (max-width:760px){.g-row{grid-template-columns:1fr;gap:4px}}
+
+/* ---------- FAQ ---------- */
+.faq{border-top:1px solid var(--line2);max-width:900px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font:600 clamp(18px,2vw,22px)/1.3 var(--f-d);letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 28px/1 var(--f-m);color:var(--acc-t);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 22px;color:var(--ink2);max-width:46em}
+
+/* ---------- Pie ---------- */
+.foot{padding:80px 0 30px}
+.foot-g{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px;margin-bottom:60px}
+.foot h4{margin:0 0 10px;font:600 12px var(--f-m);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.foot p{margin:0;color:var(--ink2)}
+.foot .big{font:800 clamp(64px,15vw,230px)/.8 var(--f-d);letter-spacing:-.06em;white-space:nowrap;overflow:hidden;color:var(--ink);margin:0 0 26px}
+.foot .big em{font-family:var(--f-s);font-weight:400;font-style:italic;color:var(--acc-t);letter-spacing:-.03em}
+.foot-b{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;color:var(--ink3);font-size:13px}
+.foot-b a{color:var(--ink2)}
+@media (max-width:760px){.foot-g{grid-template-columns:1fr}}
+
+/* ---------- Dialogs & toasts ---------- */
+dialog{border:1px solid var(--line2);background:var(--bg2);color:var(--ink);border-radius:var(--r);padding:0;width:min(560px,calc(100% - 32px));box-shadow:0 40px 80px -20px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(8,8,6,.66);backdrop-filter:blur(3px)}
+.dlg-h{display:flex;justify-content:space-between;align-items:start;gap:16px;padding:22px 24px 0}
+.dlg-h h3{font-size:30px}
+.dlg-b{padding:18px 24px 24px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font:600 12px var(--f-m);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.field input,.field textarea{border:1px solid var(--line2);background:var(--bg);border-radius:var(--r);padding:11px 13px;outline:none;width:100%}
+.field input:focus,.field textarea:focus{border-color:var(--acc-t);box-shadow:0 0 0 3px var(--acc-soft)}
+.field input[aria-invalid="true"]{border-color:var(--hot)}
+.err{color:var(--hot-t);font-size:13px;min-height:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+.sum{border:1px dashed var(--line2);border-radius:var(--r);padding:12px 14px;font:400 13px/1.6 var(--f-m);color:var(--ink2);margin-bottom:18px}
+.sum b{color:var(--ink)}
+.dlg-f{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
+.alb-d{display:grid;grid-template-columns:200px 1fr;gap:22px}
+.alb-d .cv{aspect-ratio:1;border-radius:var(--r);overflow:hidden}
+.alb-d .cv svg{width:100%;height:100%}
+.alb-d dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.alb-d dt{font:600 11px var(--f-m);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);padding-top:3px}
+.alb-d dd{margin:0;color:var(--ink2)}
+@media (max-width:520px){.alb-d{grid-template-columns:1fr}.alb-d .cv{max-width:200px}}
+.toasts{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:grid;gap:8px;z-index:90;width:min(460px,calc(100% - 32px))}
+.toast{background:var(--ink);color:var(--bg);padding:13px 16px;border-radius:var(--r);font-size:14px;box-shadow:0 20px 40px -10px rgba(0,0,0,.5);opacity:0;transform:translateY(10px);transition:opacity .25s,transform .25s;display:flex;gap:10px;align-items:center}
+.toast.in{opacity:1;transform:none}
+.toast::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+
+/* ---------- A/B mix comparison ---------- */
+.ab{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:4px 22px 2px}
+.abs{display:inline-flex;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden}
+.abs button{border:0;background:transparent;padding:9px 14px;font:600 12px var(--f-m);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.abs button+button{border-left:1px solid var(--line2)}
+.abs button[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink)}
+.chain{display:flex;gap:4px;flex-wrap:wrap}
+.chain span{font:600 10.5px var(--f-m);letter-spacing:.08em;padding:4px 7px;border:1px solid var(--line2);border-radius:2px;color:var(--ink3);transition:color .2s,border-color .2s,background .2s}
+.chain.on span{border-color:var(--acc-t);color:var(--acc-t);background:var(--acc-soft)}
+.ab-note{padding:10px 22px 0;color:var(--ink2);font-size:14px;margin:0;max-width:52em}
+.rms{font:600 12px var(--f-m);color:var(--ink3);margin-left:auto;font-variant-numeric:tabular-nums;align-self:center}
+
+/* ---------- Services & packages ---------- */
+.pkgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pkg{border:1px solid var(--line2);border-radius:var(--r);padding:28px 26px 26px;display:flex;flex-direction:column;gap:16px;background:var(--bg2);position:relative;min-width:0}
+.pkg.hot{border-color:var(--acc-t);box-shadow:inset 0 0 0 1px var(--acc-t),var(--shadow)}
+.pkg .flag{position:absolute;top:-11px;left:22px;background:var(--acc);color:var(--acc-ink);font:600 11px var(--f-m);letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:2px}
+.pkg h3{font-size:34px}
+.pkg h3 small{display:block;font:400 12px var(--f-m);letter-spacing:.08em;color:var(--ink3);text-transform:uppercase;margin-bottom:8px}
+.pkg .pp{font:800 50px/1 var(--f-d);letter-spacing:-.04em}
+.pkg .pp small{font:400 12px var(--f-m);color:var(--ink3);letter-spacing:.04em;margin-left:6px}
+.pkg ul{list-style:none;margin:0;padding:0;font-size:14.5px;color:var(--ink2)}
+.pkg li{padding:8px 0;border-top:1px dashed var(--line)}
+.pkg li::before{content:"✓  ";color:var(--acc-t);font-weight:700}
+.pkg .btn{margin-top:auto}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line2);margin-top:56px}
+.svc>div{padding:24px 24px 24px 0;border-bottom:1px solid var(--line);min-width:0}
+.svc>div:nth-child(3n+2),.svc>div:nth-child(3n+3){padding-left:24px;border-left:1px solid var(--line)}
+.svc b{display:block;font-size:21px;margin-bottom:6px;letter-spacing:-.01em}
+.svc span{color:var(--ink2);font-size:14.5px}
+.svc .mono{color:var(--acc-t);display:block;margin-top:12px}
+@media (max-width:900px){.pkgs,.svc{grid-template-columns:minmax(0,1fr)}.svc>div:nth-child(n){padding-left:0;border-left:0}}
+
+/* ---------- Credits: labels & testimonials ---------- */
+.labels{display:flex;flex-wrap:wrap;gap:10px 30px;align-items:center;margin:-18px 0 40px;color:var(--ink3);font:600 12.5px var(--f-m);letter-spacing:.1em;text-transform:uppercase}
+.labels b{color:var(--ink2);font-weight:600}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:72px}
+.qt{border-top:1px solid var(--line2);padding-top:20px;margin:0}
+.qt p{font:400 italic 25px/1.3 var(--f-s);margin:0 0 16px}
+.qt b{display:block;font-size:15px}
+.qt span{color:var(--ink3);font:400 12px var(--f-m);letter-spacing:.04em}
+@media (max-width:900px){.quotes{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Remote mixing ---------- */
+.remote{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:start}
+.drop{border:1.5px dashed var(--line2);border-radius:var(--r);padding:30px 20px;text-align:center;background:var(--bg2);position:relative;transition:border-color .2s,background .2s}
+.drop.over,.drop:focus-within{border-color:var(--acc-t);background:var(--acc-soft)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.drop svg{width:34px;height:34px;margin:0 auto 10px;color:var(--acc-t)}
+.drop b{display:block;font-size:18px}
+.drop span{color:var(--ink3);font:400 12px var(--f-m)}
+.files{list-style:none;margin:12px 0 0;padding:0;font:400 13px var(--f-m);color:var(--ink2)}
+.files li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.files li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.files li span:last-child{flex:none;color:var(--ink3)}
+.ticket.static{position:static}
+@media (max-width:980px){.remote{grid-template-columns:minmax(0,1fr)}}
+.ib-x{border:0;background:none;color:var(--ink3);font:600 12px var(--f-m);text-decoration:underline;padding:0;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="demo" role="note" aria-label="Demo notice">
+  <span>Portfolio demo by <b data-cfg="name">Your name or brand</b> · fictional studio, artists and records.</span>
+  <a data-cfg="link" href="#">See my work →</a>
+</div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#home" aria-label="Onda Lenta, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 16c2.5-6 5-6 7.5 0s5 6 7.5 0 5-6 7 0" fill="none" stroke="var(--acc-t)" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span>Onda Lenta<small>RECORDING STUDIO · VALENCIA</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="#rooms-sec">Rooms</a><a href="#listen">Listen</a><a href="#services">Services</a><a href="#book">Book</a><a href="#remote">Remote</a><a href="#credits">Credits</a><a href="#gear-sec">Gear</a><a href="#faq">FAQ</a>
+    </nav>
+    <button class="onair" id="onair" type="button" data-action="toggle-play" aria-pressed="false" aria-label="Play the studio demo"><i aria-hidden="true"></i><span>ON AIR</span></button>
+    <button class="icon-btn" id="themeBtn" type="button" data-action="theme" aria-label="Switch to day mode"></button>
+    <a class="btn acc sm cta-top" href="#book">Book a session</a>
+    <button class="icon-btn menu-btn" type="button" data-action="menu" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-g">
+        <div>
+          <p class="kicker mono">Independent recording, mixing &amp; mastering · since 2009</p>
+          <h1>Records that sound like <em class="s">a room</em> full of people.</h1>
+          <p class="lead">Three acoustically designed rooms in a former orange warehouse by the sea in Valencia. We track live, mix on analogue, master for every format — including Dolby Atmos — and hand you a record that sounds like you, not like a preset.</p>
+          <div class="hero-ctas">
+            <button class="btn acc" type="button" data-action="hero-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Hear the studio</button>
+            <a class="btn" href="#services">Packages &amp; rates</a>
+          </div>
+        </div>
+        <div class="deck" id="deck" aria-label="Demo tape machine">
+          <div class="deck-h mono"><span>Reel <b id="deckTrack">01</b> / 04</span><span id="deckBpm">118 BPM</span></div>
+          <div class="reels" aria-hidden="true">
+            <svg class="reel r1" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="50" r="34" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/><circle cx="50" cy="50" r="9" fill="currentColor"/><path d="M50 14v18M50 68v18M19 32l15 9M66 59l15 9M19 68l15-9M66 41l15-9" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+            <span class="tape"></span><span class="head"></span>
+            <svg class="reel r2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="50" r="24" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/><circle cx="50" cy="50" r="9" fill="currentColor"/><path d="M50 14v18M50 68v18M19 32l15 9M66 59l15 9M19 68l15-9M66 41l15-9" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+          </div>
+          <canvas class="scope" id="scope" role="img" aria-label="Waveform of the demo currently playing"></canvas>
+          <div class="deck-f">
+            <span class="tc" id="tc" aria-label="Tape counter">00:00:00</span>
+            <div class="now"><b id="deckTitle">Lead Afternoon</b><small id="deckArtist">LAS CERILLAS · ROOM A</small></div>
+            <button class="play" id="deckPlay" type="button" data-action="toggle-play" aria-label="Play"></button>
+          </div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>312</b><span>records made here*</span></div>
+        <div class="stat"><b>48M</b><span>streams on our mixes*</span></div>
+        <div class="stat"><b>7.1.4</b><span>Dolby Atmos mix room</span></div>
+        <div class="stat"><b>4.9</b><span>average artist rating*</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marq" aria-hidden="true">
+    <div class="marq-in">
+      <ul><li>Tracking</li><li>live to tape</li><li>Mixing</li><li>analogue summing</li><li>Mastering</li><li>vinyl cuts</li><li>Dolby Atmos</li><li>film scores</li><li>Production</li><li>podcasts</li></ul>
+      <ul><li>Tracking</li><li>live to tape</li><li>Mixing</li><li>analogue summing</li><li>Mastering</li><li>vinyl cuts</li><li>Dolby Atmos</li><li>film scores</li><li>Production</li><li>podcasts</li></ul>
+    </div>
+  </div>
+
+  <section class="sec" id="rooms-sec">
+    <div class="wrap">
+      <div class="sec-h reveal"><span class="mono">01 — Rooms</span><div><h2>Three rooms, <em class="s">three ways</em> to sound.</h2><p>Floated floors, room-within-a-room construction and tie lines everywhere. They share a courtyard, a kitchen and one rule: phones stay outside while the red light is on.</p></div></div>
+      <div class="rooms" id="rooms"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="listen">
+    <div class="wrap">
+      <div class="sec-h reveal"><span class="mono">02 — Listen</span><div><h2>Take a seat at <em class="s">the desk</em>.</h2><p>Four demos by fictional bands, synthesised live in your browser. Ride the faders, mute or solo tracks — and flip between the raw tracking and our final mix to hear what mixing actually does.</p></div></div>
+      <div class="console reveal">
+        <div class="tracks">
+          <h3>House reels</h3>
+          <ol id="tracks"></ol>
+          <p class="note">Generated with the Web Audio API. Turn your volume down before pressing play.</p>
+        </div>
+        <div class="mixer">
+          <h3>Desk · 4 channels + master bus</h3>
+          <div class="ab">
+            <div class="abs" role="group" aria-label="Compare raw tracking and final mix">
+              <button type="button" data-action="ab" data-v="A" aria-pressed="false">A · Raw</button>
+              <button type="button" data-action="ab" data-v="B" aria-pressed="true">B · Final mix</button>
+            </div>
+            <div class="chain on" id="chain" aria-hidden="true"><span>HPF</span><span>EQ</span><span>BUS COMP</span><span>PLATE</span><span>STEREO</span></div>
+          </div>
+          <p class="ab-note" id="abNote"></p>
+          <div class="strips" id="strips"></div>
+          <div class="seq"><div class="steps" id="steps" aria-hidden="true"></div><span class="pos" id="pos" aria-live="off">Bar –</span></div>
+          <div class="mix-foot">
+            <button class="btn sm" type="button" data-action="toggle-play" id="mixPlay">▶ Play</button>
+            <button class="btn sm" type="button" data-action="mix-reset">Reset mix</button>
+            <span class="rms" id="rms" aria-hidden="true">— dB RMS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="sec-h reveal"><span class="mono">03 — Services</span><div><h2>Pick a package, <em class="s">or build your own</em>.</h2><p>Fixed prices for the way most artists work, plus à-la-carte rates below. Every package includes a pre-production meeting, two rounds of mix revisions and full stem delivery.</p></div></div>
+      <div class="pkgs" id="pkgs"></div>
+      <div class="svc reveal">
+        <div><b>Recording</b><span>Live tracking with a dedicated engineer, from a single vocal to a 12-piece band.</span><span class="mono">From €28 / hour</span></div>
+        <div><b>Mixing</b><span>Analogue summing and outboard. Two revision rounds, recall included.</span><span class="mono">€160 / song</span></div>
+        <div><b>Mastering</b><span>Streaming, CD and vinyl-ready masters with loudness targets per platform.</span><span class="mono">€45 / song</span></div>
+        <div><b>Dolby Atmos</b><span>Immersive mixes in our calibrated 7.1.4 room, with ADM and binaural deliverables.</span><span class="mono">€320 / song</span></div>
+        <div><b>Production</b><span>Arrangement, session players and creative direction with Lola Benet.</span><span class="mono">Quoted per project</span></div>
+        <div><b>Podcast &amp; voice-over</b><span>Room B with a broadcast vocal chain, editing and loudness-compliant delivery.</span><span class="mono">From €35 / hour</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="process">
+    <div class="wrap">
+      <div class="sec-h reveal"><span class="mono">04 — Process</span><div><h2>From rehearsal room <em class="s">to vinyl</em>.</h2><p>Four steps and the same team from start to finish. No surprises on the invoice, no rushing the mix.</p></div></div>
+      <div class="process reveal">
+        <div class="step"><div class="n">01</div><h3>Pre-production</h3><p>We listen to your demos, tighten tempos and arrangements, and pick the room that suits you best.</p><span class="t mono">1 week before</span></div>
+        <div class="step"><div class="n">02</div><h3>Tracking</h3><p>You play together, in the same room, looking at each other. Overdubs only when the song asks for them.</p><span class="t mono">1–5 days</span></div>
+        <div class="step"><div class="n">03</div><h3>Mixing</h3><p>Analogue desk and rested ears. Two rounds of revisions included on every song.</p><span class="t mono">1–2 weeks</span></div>
+        <div class="step"><div class="n">04</div><h3>Mastering &amp; delivery</h3><p>Masters for streaming, vinyl and tape, plus stems, instrumentals and an Atmos version if you need one.</p><span class="t mono">3 days</span></div>
+      </div>
+      <div class="team reveal">
+        <div class="person"><span class="av" aria-hidden="true">JF</span><div><b>Jaume Ferrer</b><span>Chief engineer · live tracking</span></div></div>
+        <div class="person"><span class="av" aria-hidden="true">LB</span><div><b>Lola Benet</b><span>Producer · arrangements &amp; vocals</span></div></div>
+        <div class="person"><span class="av" aria-hidden="true">IS</span><div><b>Iker Sanz</b><span>Mixing, mastering &amp; Atmos</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="book">
+    <div class="wrap">
+      <div class="sec-h reveal"><span class="mono">05 — Book</span><div><h2>Your session, <em class="s">priced</em> before you walk in.</h2><p>Choose a room, a session length and open dates on the calendar. The quote updates instantly, VAT included.</p></div></div>
+      <div class="quote">
+        <form class="q-form" id="qForm" onsubmit="return false">
+          <fieldset><legend><b>1</b>Room</legend><div class="opts" id="optRoom"></div></fieldset>
+          <fieldset><legend><b>2</b>Session</legend><div class="opts" id="optSession"></div></fieldset>
+          <fieldset>
+            <legend><b>3</b>Dates</legend>
+            <div class="cal">
+              <div class="cal-h"><b id="calTitle"></b><div class="legend-c"><span><i class="dot-l"></i>Free</span><span><i class="dot-m"></i>Half day free</span><span><i class="dot-c"></i>Booked / closed</span></div></div>
+              <div class="cal-g" id="calGrid" role="group" aria-label="Available dates over the next four weeks"></div>
+              <div class="cal-f"><span id="calInfo">Pick one or more dates.</span><button class="linkb" type="button" data-action="cal-clear">Clear selection</button></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend><b>4</b>Extras</legend>
+            <div class="toggles">
+              <label class="tg"><span><b>Sound engineer</b><span>€22/h · recommended</span></span><input type="checkbox" id="xEng" checked></label>
+              <label class="tg"><span><b>Full backline</b><span>Drums, amps and keys · €35/day</span></span><input type="checkbox" id="xBack"></label>
+              <label class="tg"><span><b>Mixing</b><span>€160 per song</span></span><input type="checkbox" id="xMix"></label>
+              <label class="tg"><span><b>Mastering</b><span>€45 per song</span></span><input type="checkbox" id="xMas"></label>
+              <label class="tg"><span><b>Session video</b><span>3 cameras, 1 live song · €290</span></span><input type="checkbox" id="xVid"></label>
+            </div>
+            <div class="songs" id="songsRow"><span>Songs to mix or master</span>
+              <span class="stepper"><button type="button" data-action="songs" data-d="-1" aria-label="One song fewer">−</button><output id="songs" aria-live="polite">4</output><button type="button" data-action="songs" data-d="1" aria-label="One more song">+</button></span>
+            </div>
+          </fieldset>
+        </form>
+        <aside class="ticket" aria-labelledby="tkTitle">
+          <h3 id="tkTitle">Onda Lenta · Quote</h3>
+          <p class="no" id="tkNo">No. 0000 · valid 15 days</p>
+          <div id="tkLines"></div>
+          <hr>
+          <div class="tl"><span>Subtotal</span><span id="tkBase">€0</span></div>
+          <div class="tl"><span>VAT (21%)</span><span id="tkVat">€0</span></div>
+          <hr>
+          <div class="tot"><span>TOTAL</span><b id="tkTotal" aria-live="polite">€0</b></div>
+          <p class="dates" id="tkDates"></p>
+          <button class="btn acc" type="button" data-action="book" id="bookBtn">Request booking</button>
+          <p class="fine">30% deposit to hold your dates. Demo prices — fictional.</p>
+          <div class="barcode" aria-hidden="true"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="remote">
+    <div class="wrap">
+      <div class="sec-h reveal"><span class="mono">06 — Remote</span><div><h2>Recorded elsewhere? <em class="s">Send us the stems</em>.</h2><p>Online mixing and mastering for artists anywhere. Upload your stems, choose a turnaround and get a fixed price and delivery date right now.</p></div></div>
+      <div class="remote">
+        <form class="q-form" id="remForm" novalidate>
+          <fieldset><legend><b>1</b>Service</legend><div class="opts" id="optServ"></div></fieldset>
+          <fieldset><legend><b>2</b>Turnaround</legend>
+            <div class="opts" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+              <div class="opt"><input type="radio" name="turn" id="t-std" value="std" checked><label for="t-std"><b>Standard</b><span>7 working days</span></label></div>
+              <div class="opt"><input type="radio" name="turn" id="t-rush" value="rush"><label for="t-rush"><b>Rush</b><span>72 hours · +30%</span></label></div>
+            </div>
+            <div class="songs"><span>Number of songs</span><span class="stepper"><button type="button" data-action="rsongs" data-d="-1" aria-label="One song fewer">−</button><output id="rSongs" aria-live="polite">3</output><button type="button" data-action="rsongs" data-d="1" aria-label="One more song">+</button></span></div>
+          </fieldset>
+          <fieldset><legend><b>3</b>Stems</legend>
+            <div class="drop" id="drop">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+              <b>Drop your stems here</b><span>WAV or AIFF, 24-bit, same start point · or click to browse</span>
+              <input type="file" id="rFiles" multiple accept="audio/*,.wav,.aif,.aiff,.zip" aria-label="Choose stem files">
+            </div>
+            <ul class="files" id="fileList" aria-live="polite"></ul>
+            <div class="field" style="margin-top:14px"><label for="rLink">…or paste a download link</label><input id="rLink" type="url" placeholder="https://" maxlength="300"></div>
+          </fieldset>
+          <fieldset><legend><b>4</b>About you</legend>
+            <div class="two">
+              <div class="field"><label for="rName">Name *</label><input id="rName" autocomplete="name" maxlength="80"><span class="err" id="erName"></span></div>
+              <div class="field"><label for="rMail">Email *</label><input id="rMail" type="email" autocomplete="email" maxlength="120"><span class="err" id="erMail"></span></div>
+            </div>
+            <div class="field"><label for="rNotes">References &amp; notes</label><textarea id="rNotes" rows="3" maxlength="600" placeholder="Reference tracks, what you love about the rough mix, anything to avoid…"></textarea></div>
+            <span class="err" id="erFiles" style="display:block;margin-bottom:10px"></span>
+            <button class="btn acc" type="submit">Send project</button>
+          </fieldset>
+        </form>
+        <aside class="ticket static" aria-labelledby="rtTitle">
+          <h3 id="rtTitle">Remote job · Estimate</h3>
+          <p class="no">Fixed price · no hidden fees</p>
+          <div id="rtLines"></div>
+          <hr>
+          <div class="tl"><span>VAT (21%)</span><span id="rtVat">€0</span></div>
+          <div class="tot"><span>TOTAL</span><b id="rtTotal">€0</b></div>
+          <p class="dates" id="rtDate"></p>
+          <p class="fine">Files never leave your browser in this demo.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="credits">
+    <div class="wrap">
+      <div class="sec-h reveal"><span class="mono">07 — Credits</span><div><h2>Made <em class="s">here</em>.</h2><p>A selection of records from our rooms. Click a cover for full credits.</p></div></div>
+      <p class="labels reveal" aria-label="Labels we work with (fictional)"><b>Labels we work with*</b><span>Naranja Records</span><span>Discos Malvarrosa</span><span>Pulso Norte</span><span>Sello Albufera</span><span>Cinta Roja</span></p>
+      <div class="chips" id="albChips" role="group" aria-label="Filter records by genre"></div>
+      <div class="albums" id="albums"></div>
+      <div class="quotes">
+        <figure class="qt reveal"><p>“We came in with sixteen songs and left with the best ten — and a record that finally sounds like our live show.”</p><b>Las Cerillas</b><span>ROCK · ALBUM, ROOM A</span></figure>
+        <figure class="qt reveal"><p>“Iker’s Atmos mix made the museum installation. People sat down on the floor to listen.”</p><b>Órbita Baja</b><span>ELECTRONIC · DOLBY ATMOS</span></figure>
+        <figure class="qt reveal"><p>“Lola hears the song you meant to write. The vocals took one afternoon.”</p><b>Celeste Ortí</b><span>POP · DEBUT ALBUM, ROOM B</span></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="gear-sec">
+    <div class="wrap">
+      <div class="sec-h reveal"><span class="mono">08 — Gear</span><div><h2>What’s <em class="s">in the rooms</em>.</h2><p>Maintained, calibrated and ready to go. If you need something we don’t have, we’ll hire it for you.</p></div></div>
+      <div class="gear-tools">
+        <label class="search"><span class="sr">Search the gear list</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gearQ" type="search" placeholder="Try: valve, piano, tape…" autocomplete="off"></label>
+        <div class="chips" id="gearChips" role="group" aria-label="Filter gear by category"></div>
+        <span class="gcount" id="gearCount" aria-live="polite"></span>
+      </div>
+      <div class="gear" id="gear"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="sec-h reveal"><span class="mono">09 — FAQ</span><div><h2>Before <em class="s">you come</em>.</h2></div></div>
+      <div class="faq">
+        <details><summary>Can I visit the studio before booking?</summary><p>Of course. On Tuesday afternoons we open the rooms for 30-minute visits. Drop us a line and bring your demo if you want to hear it on our monitors.</p></details>
+        <details><summary>What’s included in the room rate?</summary><p>The room, the control room, our microphone locker, headphones for the whole band, cables and coffee. Backline (drums, amps, keys) is extra, in case you prefer to bring your own.</p></details>
+        <details><summary>Do I have to book an engineer?</summary><p>We always recommend it, but your own engineer is welcome after a short induction to the control room.</p></details>
+        <details><summary>How should I prepare stems for remote mixing?</summary><p>Export every track as a 24-bit WAV at the session’s sample rate, all starting at bar 1, with no processing on the master bus. Include a rough mix and the tempo. We’ll check everything within 24 hours.</p></details>
+        <details><summary>Do you deliver Dolby Atmos?</summary><p>Yes. Room C is a calibrated 7.1.4 room. We deliver ADM BWF files ready for distributors, plus a binaural render and a stereo fold-down for approval.</p></details>
+        <details><summary>How does payment and cancellation work?</summary><p>A 30% deposit holds your dates and the rest is due on the last day of the session. Free cancellation up to 10 days before.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <p class="big" aria-hidden="true">Onda <em>lenta</em></p>
+    <div class="foot-g">
+      <div><h4>Where</h4><p>9 Fiction Street · Cabanyal<br>46011 Valencia, Spain (fictional address)</p></div>
+      <div><h4>When</h4><p>Monday to Saturday, 10:00–21:00 CET<br>Studio visits: Tuesdays 17:00–19:00</p></div>
+      <div><h4>Get in touch</h4><p>hello@ondalenta.example<br>+34 600 000 000 (fictional number)</p></div>
+    </div>
+    <div class="foot-b">
+      <span>* Onda Lenta is a fictional studio. Artists, labels, records, people, figures, prices and contact details are made up for this demo.</span>
+      <span>Design &amp; development: <b data-cfg="name">Your name or brand</b> · <a data-cfg="link" href="#">See my work →</a></span>
+    </div>
+  </div>
+</footer>
+
+<dialog id="dlgBook" aria-labelledby="dlgBookT">
+  <form id="bookForm" novalidate>
+    <div class="dlg-h"><h3 id="dlgBookT">Request booking</h3><button class="icon-btn" type="button" data-action="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="dlg-b">
+      <div class="sum" id="bookSum"></div>
+      <div class="two">
+        <div class="field"><label for="fName">Name *</label><input id="fName" autocomplete="name" required maxlength="80"><span class="err" id="eName"></span></div>
+        <div class="field"><label for="fBand">Band or project</label><input id="fBand" maxlength="80"></div>
+      </div>
+      <div class="field"><label for="fMail">Email *</label><input id="fMail" type="email" autocomplete="email" required maxlength="120"><span class="err" id="eMail"></span></div>
+      <div class="field"><label for="fMsg">Tell us about the project</label><textarea id="fMsg" rows="3" maxlength="600" placeholder="Style, number of players, references…"></textarea></div>
+      <div class="dlg-f"><button class="btn" type="button" data-action="close">Cancel</button><button class="btn acc" type="submit">Send request</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgAlb" aria-labelledby="dlgAlbT">
+  <div class="dlg-h"><h3 id="dlgAlbT">Record</h3><button class="icon-btn" type="button" data-action="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="dlg-b" id="albBody"></div>
+</dialog>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script>
+/* Portfolio credits: change these three values */
+var CFG = { name: 'Your name or brand', url: 'https://your-site.com', cta: 'See my work' };
+
+(function () {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const EURF = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+const eur = n => EURF.format(n);
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+function hash(s) { let h = 1779033703; for (let i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } return h >>> 0; }
+function rng(seed) { let a = typeof seed === 'number' ? seed : hash(String(seed)); return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const ICON = {
+  play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1"/></svg>',
+  sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
+};
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+
+/* ================== Credits ================== */
+function safeUrl(u) { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : '#'; } catch (e) { return '#'; } }
+function applyCredits() {
+  $$('[data-cfg="name"]').forEach(e => { e.textContent = CFG.name; });
+  $$('[data-cfg="link"]').forEach(a => { a.href = safeUrl(CFG.url); a.textContent = CFG.cta + ' →'; a.target = '_blank'; a.rel = 'noopener'; });
+}
+
+/* ================== Toasts ================== */
+function toast(html) {
+  const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = '<span>' + html + '</span>';
+  $('#toasts').append(t); requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('in')));
+  setTimeout(() => { t.classList.remove('in'); setTimeout(() => t.remove(), 350); }, 4200);
+}
+
+/* ================== Theme ================== */
+let COL = {};
+function readColors() { const cs = getComputedStyle(document.documentElement); COL = { wave: cs.getPropertyValue('--acc-t').trim(), line: cs.getPropertyValue('--line2').trim() }; }
+function syncThemeBtn() {
+  const dark = document.documentElement.getAttribute('data-theme') !== 'light';
+  const b = $('#themeBtn'); b.innerHTML = dark ? ICON.sun : ICON.moon; b.setAttribute('aria-label', dark ? 'Switch to day mode' : 'Switch to night mode');
+}
+function setTheme(t) { document.documentElement.setAttribute('data-theme', t); try { localStorage.setItem('onda-theme', t); } catch (e) {} syncThemeBtn(); readColors(); if (!A.playing) drawIdle(); }
+
+/* ================== Fictional data ================== */
+const ROOMS = [
+  { id: 'a', name: 'The Hall', short: 'Room A', m2: 64, price: 55, desc: 'A live room with a 5.2 m ceiling, wooden floor and movable panels. Fits a rock band with room to breathe, or a small big band.',
+    specs: ['64 m² + 3 isolation booths', 'Variable RT60 0.4–1.1 s', 'Noise floor NC-15', '32-channel analogue console', '1962 grand piano'],
+    plan: '<rect x="4" y="4" width="150" height="92" class="hl" stroke-width="1.5"/><rect x="160" y="4" width="56" height="44" fill="none" stroke="currentColor"/><rect x="160" y="52" width="56" height="44" fill="none" stroke="currentColor"/><rect x="222" y="4" width="54" height="92" fill="none" stroke="currentColor"/><text x="12" y="20" font-size="10" fill="currentColor" font-family="monospace">LIVE ROOM</text><text x="228" y="20" font-size="9" fill="currentColor" font-family="monospace">CONTROL</text><circle cx="60" cy="56" r="16" fill="none" stroke="currentColor" stroke-dasharray="3 3"/><rect x="100" y="60" width="34" height="22" fill="none" stroke="currentColor"/>' },
+  { id: 'b', name: 'The Booth', short: 'Room B', m2: 22, price: 35, desc: 'For vocals, strings, podcasts and overdubs. Dry, silent, and with a huge window onto the orange-tree courtyard.',
+    specs: ['22 m² with its own control room', '62 dB isolation', 'Noise floor NC-10', 'Valve vocal chain', 'Dimmable daylight'],
+    plan: '<rect x="4" y="4" width="70" height="92" fill="none" stroke="currentColor"/><rect x="80" y="4" width="110" height="92" class="hl" stroke-width="1.5"/><rect x="196" y="4" width="80" height="92" fill="none" stroke="currentColor"/><text x="88" y="20" font-size="10" fill="currentColor" font-family="monospace">BOOTH</text><text x="202" y="20" font-size="9" fill="currentColor" font-family="monospace">CONTROL</text><circle cx="135" cy="58" r="7" fill="currentColor"/><path d="M84 92h102" stroke="currentColor" stroke-width="4" stroke-dasharray="10 4"/>' },
+  { id: 'c', name: 'The Lab', short: 'Room C', m2: 18, price: 28, desc: 'Production, synths, mixing and Dolby Atmos. Near- and mid-field monitoring, and a whole wall of synths with history.',
+    specs: ['18 m² treated for mixing', 'Calibrated Dolby Atmos 7.1.4', 'Stereo 2.1 reference monitoring', '14 synths and drum machines', 'Analogue summing mixer'],
+    plan: '<rect x="4" y="4" width="160" height="92" fill="none" stroke="currentColor"/><rect x="170" y="4" width="106" height="92" class="hl" stroke-width="1.5"/><text x="178" y="20" font-size="10" fill="currentColor" font-family="monospace">LAB</text><rect x="178" y="74" width="90" height="14" fill="none" stroke="currentColor"/><rect x="182" y="30" width="8" height="12" fill="currentColor"/><rect x="256" y="30" width="8" height="12" fill="currentColor"/><text x="12" y="20" font-size="9" fill="currentColor" font-family="monospace">STORAGE</text>' }
+];
+const SESSIONS = [
+  { id: 'am', name: 'Morning', det: '10:00–15:00 · 5 h', h: 5 },
+  { id: 'pm', name: 'Afternoon', det: '16:00–21:00 · 5 h', h: 5 },
+  { id: 'full', name: 'Full day', det: '10 h · −10% room rate', h: 10 }
+];
+const PRICE = { eng: 22, mix: 160, master: 45, backline: 35, video: 290 };
+const PKGS = [
+  { id: 'single', n: 'The Single', sub: '1 song', p: 690, days: 1, songs: 1, back: false, vid: false, feats: ['1 full day in Room A or B', 'Engineer for the whole session', 'Mix with 2 revision rounds', 'Streaming + vinyl-ready master', 'All stems delivered'] },
+  { id: 'ep', n: 'The EP', sub: 'Up to 5 songs', p: 2450, days: 3, songs: 5, back: true, vid: true, hot: true, feats: ['3 full days in Room A', 'Engineer + full backline', 'Mixing & mastering, 5 songs', 'Live session video of 1 song', 'Pre-production meeting'] },
+  { id: 'lp', n: 'The Album', sub: 'Up to 12 songs', p: 5900, days: 7, songs: 12, back: true, vid: true, feats: ['7 full days + pre-production day', 'Engineer + full backline', 'Mixing & mastering, 12 songs', 'Dolby Atmos mix of 2 songs', 'Vinyl and cassette masters'] }
+];
+
+const SCALES = { minor: [0, 2, 3, 5, 7, 8, 10], major: [0, 2, 4, 5, 7, 9, 11], dorian: [0, 2, 3, 5, 7, 9, 10] };
+const TRACKS = [
+  { title: 'Lead Afternoon', artist: 'Las Cerillas', genre: 'Rock', room: 'A', bpm: 118, root: 40, scale: 'minor', prog: [0, 5, 2, 6], swing: .5,
+    kick: 'x.....x.x.....x.', snare: '....x.......x..g', hat: 'x.x.x.x.x.x.x.xo', bass: 'x.x.x.x.x.x.o.x.', bassCut: 700, padWave: 'sawtooth', padCut: 1400,
+    lead: ['7...9...a.9.7...', '7...5...4...2...'], leadWave: 'sawtooth', leadCut: 1800, leadLen: 2.4 },
+  { title: 'Neon on the Rooftop', artist: 'Marta Ruidera', genre: 'Pop', room: 'B', bpm: 104, root: 48, scale: 'major', prog: [0, 4, 5, 3], swing: .5,
+    kick: 'x.......x.x.....', snare: '....x.......x...', hat: '..x...x...x...x.', bass: 'x..x..x.x..x..x.', bassWave: 'triangle', bassCut: 900, padCut: 2400, padA: .3,
+    lead: ['4.4.5.4...2.1...', '0.1.2...4...2...'], leadWave: 'triangle', leadCut: 3200, leadLen: 1.8 },
+  { title: 'System Failure', artist: 'Kinetika Club', genre: 'Electronic', room: 'C', bpm: 124, root: 45, scale: 'minor', prog: [0, 0, 5, 4], swing: .5,
+    kick: 'x...x...x...x...', snare: '....x.......x...', hat: '..o...o...o...o.', bass: '..x...x...x.o.x.', bassWave: 'square', bassCut: 480, padWave: 'sawtooth', padCut: 900, padA: .6,
+    lead: ['0.2.4.7.4.2.0.2.', '0.2.4.9.7.4.2.4.'], leadWave: 'square', leadCut: 2200, leadLen: .9 },
+  { title: 'What the Tide Left', artist: 'Trío Albufera', genre: 'Jazz', room: 'A', bpm: 96, root: 38, scale: 'dorian', prog: [1, 4, 0, 0], swing: .62, seventh: true,
+    kick: 'x.........x.....', snare: '......g.....g..g', hat: 'x..xx..xx..xx..x', bass: 'x...2...4...o...', bassWave: 'triangle', bassCut: 650, bassLen: 3.6, padWave: 'triangle', padCut: 1800, padA: .05,
+    lead: ['....9.8.7...5...', '7...6.5.4.......'], leadWave: 'sine', leadCut: 4000, leadLen: 2.8 }
+];
+const CHS = [{ id: 'drums', n: 'Drums' }, { id: 'bass', n: 'Bass' }, { id: 'keys', n: 'Keys' }, { id: 'lead', n: 'Lead' }];
+const MIX0 = { drums: 80, bass: 75, keys: 60, lead: 70, master: 80 };
+const MIX = { drums: { v: 80, m: false, s: false }, bass: { v: 75, m: false, s: false }, keys: { v: 60, m: false, s: false }, lead: { v: 70, m: false, s: false }, master: { v: 80 } };
+/* A = raw tracking, B = final mix. Same faders, different processing. */
+const FX = {
+  A: { low: 0, mid: 0, high: 0, dull: 6500, thr: 0, ratio: 1, makeup: 1.5, rv: 0, pan: { drums: 0, bass: 0, keys: 0, lead: 0 }, send: { drums: 0, bass: 0, keys: 0, lead: 0 }, bal: { drums: 1.3, bass: .55, keys: 1.5, lead: .6 },
+    note: '<b>A · Raw tracking.</b> Straight off the floor: everything in mono, no EQ, no compression, no reverb — and the balance the band had in their headphones.' },
+  B: { low: 3, mid: -3, high: 4, dull: 20000, thr: -20, ratio: 3.5, makeup: 1.3, rv: .9, pan: { drums: 0, bass: 0, keys: -.55, lead: .4 }, send: { drums: .1, bass: 0, keys: .35, lead: .28 }, bal: { drums: 1, bass: 1, keys: 1, lead: 1 },
+    note: '<b>B · Final mix by Iker Sanz.</b> High-pass, low-end shelf, a dip at 380 Hz to clear the mud, air at 9 kHz, bus glue compression, a plate reverb and a wide stereo image.' }
+};
+
+const RECORDS = [
+  { a: 'Las Cerillas', t: 'Wet Gunpowder', y: 2025, g: 'Rock', s: 'A', d: '4 days, live', p: 'Lola Benet', m: 'Jaume Ferrer', note: 'Tracked with the whole band in the Hall; every vocal is a single take.' },
+  { a: 'Marta Ruidera', t: 'Rooftops', y: 2025, g: 'Pop', s: 'B', d: '9 days', p: 'Lola Benet', m: 'Iker Sanz', note: 'Valve vocals in the Booth and backing vocals sung by 14 friends in the courtyard.' },
+  { a: 'Kinetika Club', t: 'Night Protocol', y: 2024, g: 'Electronic', s: 'C', d: '3 weeks', p: 'Kinetika Club', m: 'Iker Sanz', note: 'All hardware — no computer until the final mix.' },
+  { a: 'Trío Albufera', t: 'Low Tide', y: 2024, g: 'Jazz', s: 'A', d: '2 days', p: 'Trío Albufera', m: 'Jaume Ferrer', note: 'Three microphones, a 1962 piano and zero edits.' },
+  { a: 'Hermanas Llobet', t: 'Salt Road', y: 2024, g: 'Folk', s: 'B', d: '5 days', p: 'Lola Benet', m: 'Jaume Ferrer', note: 'Nylon-string guitars and kitchen percussion.' },
+  { a: 'Los Tranvías', t: 'Line 4', y: 2023, g: 'Rock', s: 'A', d: '6 days', p: 'Jaume Ferrer', m: 'Iker Sanz', note: 'Amps on ten in the Hall with the doors shut.' },
+  { a: 'Celeste Ortí', t: 'Midday Light', y: 2023, g: 'Pop', s: 'B', d: '12 days', p: 'Lola Benet', m: 'Iker Sanz', note: 'Celeste’s debut; half the vocals are from the original demo.' },
+  { a: 'Órbita Baja', t: 'Signals', y: 2023, g: 'Electronic', s: 'C', d: '10 days', p: 'Órbita Baja', m: 'Iker Sanz', note: 'Dolby Atmos mix for a museum installation.' },
+  { a: 'Quinteto Russafa', t: 'Sueca Street, 3 a.m.', y: 2022, g: 'Jazz', s: 'A', d: '3 days', p: 'Jaume Ferrer', m: 'Jaume Ferrer', note: 'Recorded live with an audience of 20 sitting in the Hall.' },
+  { a: 'Pau Miralles', t: 'Barraca', y: 2022, g: 'Folk', s: 'B', d: '4 days', p: 'Lola Benet', m: 'Iker Sanz', note: 'Dulzaina, guitar and real rain coming in through the window.' },
+  { a: 'Ruido Rosa', t: 'Dress Rehearsal', y: 2021, g: 'Rock', s: 'A', d: '5 days', p: 'Lola Benet', m: 'Jaume Ferrer', note: 'Fast punk: ten songs in twenty-six minutes.' },
+  { a: 'Nadia Vela', t: 'Satellite', y: 2021, g: 'Electronic', s: 'C', d: '2 weeks', p: 'Nadia Vela', m: 'Iker Sanz', note: 'Modular synths and a voice processed in real time.' }
+];
+const GENRE_TRACK = { Rock: 0, Pop: 1, Electronic: 2, Jazz: 3, Folk: 1 };
+
+const GEAR = [
+  ['Microphones', 'Large-diaphragm valve condenser ×2', 'The Booth’s vocal chain: warm, with lots of air.'],
+  ['Microphones', 'Ribbon pair', 'For brass, guitar cabs and room mics.'],
+  ['Microphones', 'Small-diaphragm condensers ×4', 'Overheads, acoustics and piano.'],
+  ['Microphones', 'Dynamic stage mics ×8', 'Snares, toms and vocals that shout.'],
+  ['Microphones', 'Kick in/out kit', 'So the kick drum actually sounds like one.'],
+  ['Preamps', '2-channel valve preamp', 'Colour for vocals and bass.'],
+  ['Preamps', 'Transformer preamps ×8', 'Fast and punchy for drums.'],
+  ['Console & monitoring', '32-channel analogue console', 'Room A, with fader automation.'],
+  ['Console & monitoring', 'Mid-field monitors', 'Calibrated every quarter.'],
+  ['Console & monitoring', '2-inch 24-track tape machine', 'For anyone who wants to record to tape.'],
+  ['Console & monitoring', '8-mix headphone system', 'Every player gets their own mix.'],
+  ['Console & monitoring', 'Dolby Atmos 7.1.4 monitoring', 'Room C, room-corrected and calibrated.'],
+  ['Instruments', '1962 grand piano', 'Tuned before every session.'],
+  ['Instruments', 'Vintage maple drum kit', 'With three snares to choose from.'],
+  ['Instruments', 'Organ with rotating speaker', 'That sound nothing can imitate.'],
+  ['Instruments', 'Valve guitar amps ×5', 'From glassy clean to a wall of noise.'],
+  ['Instruments', 'Upright bass and 1978 electric bass', 'For bands that travel light.'],
+  ['Synths', 'Polyphonic analogue synth', 'Huge pads and 80s strings.'],
+  ['Synths', '3-row modular system', 'To get lost in for a whole afternoon.'],
+  ['Synths', 'Classic drum machines ×4', 'The kicks that made history.'],
+  ['Outboard', 'Spring and plate reverbs', 'Physical reverb, not simulated.'],
+  ['Outboard', 'Tape echo', 'Repeats that get dirty in all the right ways.'],
+  ['Outboard', 'Optical and valve compressors', 'The glue of every good mix.'],
+  ['Outboard', 'Stereo bus compressor & mastering EQ', 'For the final polish.']
+];
+
+/* ================== Audio engine (Web Audio) ================== */
+const A = { ctx: null, master: null, an: null, buf: null, ch: {}, noise: null, playing: false, track: 0, step: 0, next: 0, timer: null, queue: [], t0: 0, cur: -1, mLvl: 0, mode: 'B', fx: {} };
+function audioInit() {
+  if (A.ctx) return true;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) { toast('Your browser can’t play generated audio.'); return false; }
+  const c = A.ctx = new AC(), F = A.fx;
+  A.master = c.createGain();
+  const lim = c.createDynamicsCompressor(); lim.threshold.value = -6; lim.ratio.value = 12; lim.attack.value = .003; lim.release.value = .1;
+  A.an = c.createAnalyser(); A.an.fftSize = 2048; A.buf = new Uint8Array(A.an.fftSize);
+  A.master.connect(lim); lim.connect(A.an); A.an.connect(c.destination);
+  /* Mix bus: HPF → low shelf → mid dip → high shelf → (raw-only dull filter) → glue comp → make-up gain */
+  A.bus = c.createGain();
+  const biq = (type, f, q) => { const b = c.createBiquadFilter(); b.type = type; b.frequency.value = f; if (q) b.Q.value = q; return b; };
+  F.hpf = biq('highpass', 35); F.low = biq('lowshelf', 110); F.mid = biq('peaking', 380, 1.1); F.high = biq('highshelf', 9000); F.dull = biq('lowpass', 20000);
+  F.glue = c.createDynamicsCompressor(); F.glue.attack.value = .02; F.glue.release.value = .25; F.glue.knee.value = 6;
+  F.makeup = c.createGain();
+  A.bus.connect(F.hpf); F.hpf.connect(F.low); F.low.connect(F.mid); F.mid.connect(F.high); F.high.connect(F.dull); F.dull.connect(F.glue); F.glue.connect(F.makeup); F.makeup.connect(A.master);
+  /* Plate-style reverb from a generated impulse response */
+  const len = Math.floor(c.sampleRate * 2.2), ir = c.createBuffer(2, len, c.sampleRate);
+  for (let k = 0; k < 2; k++) { const d = ir.getChannelData(k); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
+  F.rvIn = c.createGain(); const conv = c.createConvolver(); conv.buffer = ir; F.rvRet = c.createGain(); const rvHp = biq('highpass', 300);
+  F.rvIn.connect(rvHp); rvHp.connect(conv); conv.connect(F.rvRet); F.rvRet.connect(A.master);
+  CHS.forEach(k => {
+    const g = c.createGain(), an = c.createAnalyser(); an.fftSize = 512;
+    const pan = c.createStereoPanner ? c.createStereoPanner() : null, send = c.createGain();
+    g.connect(an); const tail = pan ? (an.connect(pan), pan) : an;
+    tail.connect(A.bus); tail.connect(send); send.connect(F.rvIn);
+    A.ch[k.id] = { g, an, pan, send, buf: new Uint8Array(512), lvl: 0 };
+  });
+  const nb = c.createBuffer(1, c.sampleRate, c.sampleRate), nd = nb.getChannelData(0);
+  for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  A.noise = nb;
+  applyAB(true);
+  return true;
+}
+function setP(p, v, instant) { if (instant) p.value = v; else p.setTargetAtTime(v, A.ctx.currentTime, .06); }
+function applyAB(instant) {
+  if (!A.ctx) return;
+  const P = FX[A.mode], F = A.fx;
+  setP(F.low.gain, P.low, instant); setP(F.mid.gain, P.mid, instant); setP(F.high.gain, P.high, instant); setP(F.dull.frequency, P.dull, instant);
+  setP(F.glue.threshold, P.thr, instant); setP(F.glue.ratio, P.ratio, instant); setP(F.makeup.gain, P.makeup, instant); setP(F.rvRet.gain, P.rv, instant);
+  CHS.forEach(k => { const ch = A.ch[k.id]; if (ch.pan) setP(ch.pan.pan, P.pan[k.id], instant); setP(ch.send.gain, P.send[k.id], instant); });
+  applyMix(instant);
+}
+function applyMix(instant) {
+  if (!A.ctx) return;
+  const anySolo = CHS.some(k => MIX[k.id].s), bal = FX[A.mode].bal;
+  CHS.forEach(k => {
+    const m = MIX[k.id], on = anySolo ? m.s : !m.m;
+    setP(A.ch[k.id].g.gain, on ? Math.pow(m.v / 100, 1.6) * bal[k.id] : 0, instant);
+  });
+  setP(A.master.gain, Math.pow(MIX.master.v / 100, 1.4) * .9, instant);
+}
+function uiAB() {
+  $$('[data-action="ab"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === A.mode));
+  $('#chain').classList.toggle('on', A.mode === 'B');
+  $('#abNote').innerHTML = FX[A.mode].note;
+}
+const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+function deg2m(tr, d) { const sc = SCALES[tr.scale]; const n = ((d % 7) + 7) % 7; return tr.root + sc[n] + 12 * Math.floor(d / 7); }
+function env(g, t, a, peak, dec) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); }
+function kick(t, out) { const c = A.ctx, o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + .13); env(g, t, .003, 1, .38); o.connect(g); g.connect(out); o.start(t); o.stop(t + .45); }
+function noiseHit(t, out, hp, peak, dec) { const c = A.ctx, s = c.createBufferSource(); s.buffer = A.noise; const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = hp; const g = c.createGain(); env(g, t, .002, peak, dec); s.connect(f); f.connect(g); g.connect(out); s.start(t, Math.random() * .5); s.stop(t + dec + .05); }
+function snare(t, out, peak) { noiseHit(t, out, 1400, peak, .17); const c = A.ctx, o = c.createOscillator(), g = c.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(210, t); o.frequency.exponentialRampToValueAtTime(140, t + .08); env(g, t, .002, peak * .6, .1); o.connect(g); g.connect(out); o.start(t); o.stop(t + .15); }
+function tone(t, out, f, dur, o) {
+  const c = A.ctx, osc = c.createOscillator(), fl = c.createBiquadFilter(), g = c.createGain();
+  const a = o.a || .01, peak = o.peak || .2;
+  osc.type = o.type || 'sawtooth'; osc.frequency.setValueAtTime(f, t); osc.detune.value = o.detune || 0;
+  fl.type = 'lowpass'; fl.frequency.value = o.cut || 1200; fl.Q.value = o.q || 1;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a);
+  g.gain.setValueAtTime(peak, t + Math.max(a + .005, dur * .6)); g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(a + .02, dur));
+  osc.connect(fl); fl.connect(g); g.connect(out); osc.start(t); osc.stop(t + dur + .08);
+}
+function playStep(s, t) {
+  const tr = TRACKS[A.track], i = s % 16, bar = Math.floor(s / 16) % 4, ch = tr.prog[bar], spb = 60 / tr.bpm / 4;
+  const out = k => A.ch[k].g;
+  if (tr.kick[i] === 'x') kick(t, out('drums'));
+  if (tr.snare[i] === 'x') snare(t, out('drums'), .45); else if (tr.snare[i] === 'g') snare(t, out('drums'), .1);
+  const h = tr.hat[i];
+  if (h === 'x') noiseHit(t, out('drums'), 7000, .12, .045); else if (h === 'o') noiseHit(t, out('drums'), 6500, .11, .2);
+  const b = tr.bass[i];
+  if (b !== '.') { const off = { x: 0, '2': 2, '4': 4, o: 7 }[b] || 0; tone(t, out('bass'), mtof(deg2m(tr, ch + off) - 12), spb * (tr.bassLen || 1.8), { type: tr.bassWave || 'sawtooth', peak: .3, cut: tr.bassCut || 520, q: 3 }); }
+  if (i === 0) { const notes = tr.seventh ? [0, 2, 4, 6] : [0, 2, 4]; notes.forEach((n, j) => tone(t, out('keys'), mtof(deg2m(tr, ch + n) + 12), spb * 15.5, { type: tr.padWave || 'triangle', peak: .05, a: tr.padA || .08, cut: tr.padCut || 2200, detune: j % 2 ? 7 : -7 })); }
+  const L = tr.lead[bar % tr.lead.length][i];
+  if (L && L !== '.') tone(t, out('lead'), mtof(deg2m(tr, parseInt(L, 36)) + 24), spb * (tr.leadLen || 1.6), { type: tr.leadWave || 'square', peak: .07, cut: tr.leadCut || 2600 });
+}
+function sched() {
+  const tr = TRACKS[A.track], spb = 60 / tr.bpm / 4;
+  while (A.next < A.ctx.currentTime + .12) {
+    const sw = (A.step % 2) ? (tr.swing - .5) * 2 * spb : 0;
+    playStep(A.step, A.next + sw); A.queue.push({ s: A.step, t: A.next + sw });
+    A.step = (A.step + 1) % 64; A.next += spb;
+  }
+}
+function play(idx) {
+  if (!audioInit()) return;
+  if (A.ctx.state === 'suspended') A.ctx.resume();
+  if (typeof idx === 'number') A.track = idx;
+  clearInterval(A.timer);
+  A.playing = true; A.step = 0; A.queue = []; A.cur = -1;
+  A.next = A.ctx.currentTime + .06; A.t0 = A.next;
+  A.timer = setInterval(sched, 25); sched();
+  uiPlay(); requestAnimationFrame(loop);
+}
+function stop() { clearInterval(A.timer); A.timer = null; A.playing = false; uiPlay(); }
+function toggle(idx) {
+  if (typeof idx === 'number' && idx !== A.track) return play(idx);
+  if (A.playing) stop(); else play(idx);
+}
+
+/* ================== Audio visuals ================== */
+const scope = $('#scope'); const sctx = scope.getContext('2d');
+function sizeScope() { const r = scope.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1); scope.width = Math.max(1, Math.round(r.width * d)); scope.height = Math.max(1, Math.round(r.height * d)); sctx.setTransform(d, 0, 0, d, 0, 0); if (!A.playing) drawIdle(); }
+function drawIdle() {
+  const w = scope.clientWidth, h = scope.clientHeight; sctx.clearRect(0, 0, w, h);
+  sctx.strokeStyle = COL.line; sctx.lineWidth = 1; sctx.beginPath();
+  for (let x = 0; x <= w; x += 2) { const y = h / 2 + Math.sin(x / 9) * 2 * Math.sin(x / 70); x ? sctx.lineTo(x, y) : sctx.moveTo(x, y); }
+  sctx.stroke();
+}
+function drawWave() {
+  const w = scope.clientWidth, h = scope.clientHeight; A.an.getByteTimeDomainData(A.buf);
+  sctx.clearRect(0, 0, w, h);
+  sctx.strokeStyle = COL.line; sctx.lineWidth = 1; sctx.beginPath(); sctx.moveTo(0, h / 2); sctx.lineTo(w, h / 2); sctx.stroke();
+  sctx.strokeStyle = COL.wave; sctx.lineWidth = 2; sctx.lineJoin = 'round'; sctx.beginPath();
+  const n = A.buf.length, step = n / w;
+  for (let x = 0; x < w; x++) { const v = (A.buf[Math.floor(x * step)] - 128) / 128; const y = h / 2 + v * h * .46; x ? sctx.lineTo(x, y) : sctx.moveTo(x, y); }
+  sctx.stroke();
+}
+function level(an, buf) { an.getByteTimeDomainData(buf); let p = 0; for (let i = 0; i < buf.length; i++) { const v = Math.abs(buf[i] - 128); if (v > p) p = v; } return Math.min(1, p / 110); }
+let rmsAcc = 0, rmsN = 0, frame = 0;
+function meters() {
+  CHS.forEach(k => { const c = A.ch[k.id]; c.lvl = Math.max(level(c.an, c.buf), c.lvl * .88); $('#m-' + k.id).style.setProperty('--l', c.lvl.toFixed(3)); });
+  A.mLvl = Math.max(level(A.an, A.buf), A.mLvl * .88); $('#m-master').style.setProperty('--l', A.mLvl.toFixed(3));
+  let s = 0; for (let i = 0; i < A.buf.length; i++) { const v = (A.buf[i] - 128) / 128; s += v * v; } rmsAcc += s / A.buf.length; rmsN++;
+  if (++frame % 12 === 0) { const r = Math.sqrt(rmsAcc / rmsN); $('#rms').textContent = (r > 0.0001 ? (20 * Math.log10(r)).toFixed(1) : '−∞') + ' dB RMS'; rmsAcc = 0; rmsN = 0; }
+}
+function resetMeters() { $$('.meter i').forEach(m => m.style.setProperty('--l', 0)); $$('#steps i').forEach(s => s.classList.remove('on')); $('#pos').textContent = 'Bar –'; $('#rms').textContent = '— dB RMS'; }
+let lastStep = -1;
+function loop() {
+  if (!A.playing) { drawIdle(); resetMeters(); return; }
+  const now = A.ctx.currentTime;
+  while (A.queue.length && A.queue[0].t <= now) A.cur = A.queue.shift().s;
+  if (A.cur !== lastStep && A.cur >= 0) {
+    lastStep = A.cur; const i = A.cur % 16;
+    $$('#steps i').forEach((s, j) => s.classList.toggle('on', j === i));
+    $('#pos').textContent = 'Bar ' + (Math.floor(A.cur / 16) + 1) + ' · beat ' + (Math.floor(i / 4) + 1);
+  }
+  drawWave(); meters();
+  const el = Math.max(0, now - A.t0), mm = Math.floor(el / 60), ss = Math.floor(el % 60), ff = Math.floor((el % 1) * 25);
+  $('#tc').textContent = [mm, ss, ff].map(v => String(v).padStart(2, '0')).join(':');
+  requestAnimationFrame(loop);
+}
+function uiPlay() {
+  const tr = TRACKS[A.track], on = A.playing;
+  $('#deck').classList.toggle('playing', on);
+  $('#deckTrack').textContent = String(A.track + 1).padStart(2, '0');
+  $('#deckBpm').textContent = tr.bpm + ' BPM';
+  $('#deckTitle').textContent = tr.title;
+  $('#deckArtist').textContent = (tr.artist + ' · Room ' + tr.room).toUpperCase();
+  const dp = $('#deckPlay'); dp.innerHTML = on ? ICON.pause : ICON.play; dp.setAttribute('aria-label', on ? 'Pause' : 'Play ' + tr.title);
+  const oa = $('#onair'); oa.setAttribute('aria-pressed', on); oa.setAttribute('aria-label', on ? 'Stop the studio demo' : 'Play the studio demo');
+  $('#mixPlay').textContent = on ? '❚❚ Pause' : '▶ Play';
+  $$('#tracks .trk').forEach((b, i) => { const act = on && i === A.track; b.setAttribute('aria-pressed', act); b.querySelector('.trk-ic').innerHTML = act ? ICON.pause : ICON.play; b.setAttribute('aria-label', (act ? 'Pause ' : 'Play ') + TRACKS[i].title + ', by ' + TRACKS[i].artist); });
+}
+
+/* ================== Render: rooms, reels, desk, packages ================== */
+function renderRooms() {
+  $('#rooms').innerHTML = ROOMS.map(s => `<article class="room reveal">
+    <div class="plan"><svg viewBox="0 0 280 100" role="img" aria-label="Floor plan of ${esc(s.short)}">${s.plan}</svg></div>
+    <h3><small>${esc(s.short)} · ${s.m2} m²</small>${esc(s.name)}</h3>
+    <p>${esc(s.desc)}</p>
+    <ul>${s.specs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <div class="room-f"><span class="price">€${s.price}<small>/HOUR</small></span><button class="btn sm" type="button" data-action="pick-room" data-id="${s.id}">Quote this room</button></div>
+  </article>`).join('');
+}
+function renderTracks() {
+  $('#tracks').innerHTML = TRACKS.map((t, i) => `<li><button class="trk" type="button" data-action="track" data-i="${i}" aria-pressed="false">
+    <span class="trk-n">${String(i + 1).padStart(2, '0')}</span>
+    <span><b>${esc(t.title)}</b><small>${esc(t.artist)} · ${esc(t.genre)} · ${t.bpm} BPM · Room ${t.room}</small></span>
+    <span class="trk-ic" aria-hidden="true">${ICON.play}</span></button></li>`).join('');
+}
+function strip(id, name, master) {
+  const v = MIX[id].v;
+  return `<div class="strip${master ? ' master' : ''}">
+    <span class="strip-l">${esc(name)}</span>
+    <div class="fb"><span class="meter" aria-hidden="true"><i id="m-${id}"></i></span>
+      <input class="fader" type="range" min="0" max="100" step="1" value="${v}" data-ch="${id}" aria-label="${esc(name)} level"></div>
+    <output id="o-${id}">${v}</output>
+    ${master ? '<span class="mono" style="font-size:10px;color:var(--ink3)">L/R</span>' : `<div class="ms"><button type="button" data-action="ms" data-ch="${id}" data-k="m" aria-pressed="${MIX[id].m}" aria-label="Mute ${esc(name.toLowerCase())}">M</button><button type="button" data-action="ms" data-ch="${id}" data-k="s" aria-pressed="${MIX[id].s}" aria-label="Solo ${esc(name.toLowerCase())}">S</button></div>`}
+  </div>`;
+}
+function renderStrips() { $('#strips').innerHTML = CHS.map(k => strip(k.id, k.n)).join('') + strip('master', 'Master', true); }
+function renderSteps() { $('#steps').innerHTML = '<i></i>'.repeat(16); }
+function renderPkgs() {
+  $('#pkgs').innerHTML = PKGS.map(p => `<article class="pkg reveal${p.hot ? ' hot' : ''}">${p.hot ? '<span class="flag">Most booked</span>' : ''}
+    <h3><small>${esc(p.sub)}</small>${esc(p.n)}</h3>
+    <div class="pp">${eur(p.p)}<small>+ VAT</small></div>
+    <ul>${p.feats.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+    <button class="btn${p.hot ? ' acc' : ''}" type="button" data-action="pkg" data-id="${p.id}">Start with ${esc(p.n.replace('The ', 'the '))}</button></article>`).join('');
+}
+
+/* ================== Quote & calendar ================== */
+const B = { room: 'a', session: 'full', days: new Set(), eng: true, back: false, mix: false, mas: false, vid: false, songs: 4 };
+const DAYS = []; const AV = {};
+(function buildDays() {
+  const t = new Date(); t.setHours(12, 0, 0, 0);
+  for (let i = 1; i <= 28; i++) { const d = new Date(t); d.setDate(t.getDate() + i); DAYS.push(d); }
+  ROOMS.forEach(s => { AV[s.id] = {}; DAYS.forEach(d => { const k = iso(d); const r = rng(s.id + k); AV[s.id][k] = { m: r() > .34, t: r() > .4, closed: d.getDay() === 0 }; }); });
+})();
+function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+const fDay = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+const fShort = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+const fMonthName = new Intl.DateTimeFormat('en-GB', { month: 'long' });
+function dayOk(k) { const a = AV[B.room][k]; if (a.closed) return false; return B.session === 'full' ? a.m && a.t : B.session === 'am' ? a.m : a.t; }
+function renderOpts() {
+  $('#optRoom').innerHTML = ROOMS.map(s => `<div class="opt"><input type="radio" name="room" id="s-${s.id}" value="${s.id}" ${B.room === s.id ? 'checked' : ''}><label for="s-${s.id}"><b>${esc(s.short)} · ${esc(s.name)}</b><span>€${s.price}/h · ${s.m2} m²</span></label></div>`).join('');
+  $('#optSession').innerHTML = SESSIONS.map(j => `<div class="opt"><input type="radio" name="session" id="j-${j.id}" value="${j.id}" ${B.session === j.id ? 'checked' : ''}><label for="j-${j.id}"><b>${esc(j.name)}</b><span>${esc(j.det)}</span></label></div>`).join('');
+}
+function renderCal() {
+  const first = DAYS[0], last = DAYS[DAYS.length - 1], m1 = fMonthName.format(first), m2 = fMonthName.format(last);
+  $('#calTitle').textContent = m1 === m2 ? `${m1} ${first.getFullYear()}` : first.getFullYear() === last.getFullYear() ? `${m1} – ${m2} ${last.getFullYear()}` : `${m1} ${first.getFullYear()} – ${m2} ${last.getFullYear()}`;
+  const lead = (first.getDay() + 6) % 7;
+  let h = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => `<span class="wd" aria-hidden="true" title="${['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][i]}">${d}</span>`).join('');
+  h += '<span></span>'.repeat(lead);
+  DAYS.forEach(d => {
+    const k = iso(d), a = AV[B.room][k], ok = dayOk(k), sel = B.days.has(k);
+    const cls = a.closed || (!a.m && !a.t) ? 'c' : a.m && a.t ? 'l' : 'm';
+    const st = a.closed ? 'closed' : cls === 'c' ? 'fully booked' : cls === 'l' ? 'free' : (a.m ? 'morning free' : 'afternoon free');
+    const sm = a.closed ? 'closed' : cls === 'c' ? 'full' : cls === 'l' ? 'free' : (a.m ? 'am' : 'pm');
+    h += `<button type="button" class="day ${cls}" data-action="day" data-d="${k}" aria-pressed="${sel}" ${ok ? '' : 'disabled'} aria-label="${fDay.format(d)}, ${st}${ok ? '' : ', not available for this session'}">${d.getDate()}<i></i><small aria-hidden="true">${sm}</small></button>`;
+  });
+  $('#calGrid').innerHTML = h;
+  const n = B.days.size;
+  $('#calInfo').textContent = n ? `${plural(n, 'date', 'dates')} selected · max 10` : 'Pick one or more dates.';
+}
+function calc() {
+  const s = ROOMS.find(x => x.id === B.room), j = SESSIONS.find(x => x.id === B.session);
+  const n = Math.max(1, B.days.size), h = j.h, lines = [];
+  const room = s.price * h * n;
+  lines.push([`${s.short} · ${plural(n, 'day', 'days')} × ${h} h`, room]);
+  if (B.session === 'full') lines.push(['Full-day discount (10%)', -Math.round(room * .1)]);
+  if (B.eng) lines.push([`Engineer · ${n * h} h`, PRICE.eng * h * n]);
+  if (B.back) lines.push([`Backline · ${plural(n, 'day', 'days')}`, PRICE.backline * n]);
+  if (B.mix) lines.push([`Mixing · ${plural(B.songs, 'song', 'songs')}`, PRICE.mix * B.songs]);
+  if (B.mas) lines.push([`Mastering · ${plural(B.songs, 'song', 'songs')}`, PRICE.master * B.songs]);
+  if (B.vid) lines.push(['Session video', PRICE.video]);
+  const base = lines.reduce((a, l) => a + l[1], 0), vat = Math.round(base * .21);
+  return { lines, base, vat, total: base + vat, n, h, s, j };
+}
+let shownTotal = 0, animId = 0;
+function renderTicket() {
+  const q = calc();
+  $('#tkLines').innerHTML = q.lines.map(l => `<div class="tl${l[1] < 0 ? ' neg' : ''}"><span>${esc(l[0])}</span><span>${l[1] < 0 ? '−' + eur(-l[1]) : eur(l[1])}</span></div>`).join('');
+  $('#tkBase').textContent = eur(q.base); $('#tkVat').textContent = eur(q.vat);
+  const days = [...B.days].sort();
+  $('#tkDates').textContent = days.length ? 'Dates: ' + days.map(k => fShort.format(new Date(k + 'T12:00:00'))).join(' · ') + ' · ' + q.j.name.toLowerCase() : 'Indicative price for 1 day. Pick dates on the calendar to book.';
+  $('#tkNo').textContent = 'No. ' + String(hash(JSON.stringify([B.room, B.session, days])) % 9000 + 1000) + ' · valid 15 days';
+  $('#bookBtn').disabled = !days.length;
+  $('#songsRow').style.display = B.mix || B.mas ? '' : 'none';
+  const el = $('#tkTotal'), from = shownTotal, to = q.total; shownTotal = to;
+  cancelAnimationFrame(animId);
+  if (RM.matches || document.hidden || from === to) { el.textContent = eur(to); return; }
+  const t0 = performance.now();
+  const tick = now => { const p = Math.min(1, (now - t0) / 420), e = 1 - Math.pow(1 - p, 3); el.textContent = eur(Math.round(from + (to - from) * e)); if (p < 1) animId = requestAnimationFrame(tick); };
+  animId = requestAnimationFrame(tick);
+}
+function pruneDays() { [...B.days].forEach(k => { if (!dayOk(k)) B.days.delete(k); }); }
+function refreshQuote() { renderCal(); renderTicket(); }
+function syncExtras() { $('#xEng').checked = B.eng; $('#xBack').checked = B.back; $('#xMix').checked = B.mix; $('#xMas').checked = B.mas; $('#xVid').checked = B.vid; $('#songs').textContent = B.songs; }
+
+/* ================== Remote mixing ================== */
+const SERV = [{ id: 'mix', n: 'Mixing', p: 160 }, { id: 'mixmaster', n: 'Mix + master', p: 190 }, { id: 'master', n: 'Mastering', p: 45 }, { id: 'atmos', n: 'Dolby Atmos mix', p: 320 }];
+const R = { serv: 'mixmaster', turn: 'std', songs: 3, files: [] };
+function renderServ() { $('#optServ').innerHTML = SERV.map(s => `<div class="opt"><input type="radio" name="serv" id="sv-${s.id}" value="${s.id}" ${R.serv === s.id ? 'checked' : ''}><label for="sv-${s.id}"><b>${esc(s.n)}</b><span>${eur(s.p)} per song</span></label></div>`).join(''); }
+function addWorkdays(d, n) { const x = new Date(d); while (n > 0) { x.setDate(x.getDate() + 1); if (x.getDay() !== 0 && x.getDay() !== 6) n--; } return x; }
+const fmtSize = b => b > 1e9 ? (b / 1e9).toFixed(2) + ' GB' : b > 1e6 ? (b / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1e3)) + ' KB';
+function renderRemote() {
+  const s = SERV.find(x => x.id === R.serv), base = s.p * R.songs, rush = R.turn === 'rush' ? Math.round(base * .3) : 0, sub = base + rush, vat = Math.round(sub * .21);
+  $('#rtLines').innerHTML = `<div class="tl"><span>${esc(s.n)} · ${plural(R.songs, 'song', 'songs')}</span><span>${eur(base)}</span></div>${rush ? `<div class="tl"><span>Rush turnaround (+30%)</span><span>${eur(rush)}</span></div>` : ''}<div class="tl"><span>Revisions (2 rounds)</span><span>incl.</span></div>`;
+  $('#rtVat').textContent = eur(vat); $('#rtTotal').textContent = eur(sub + vat);
+  const due = R.turn === 'rush' ? new Date(Date.now() + 72 * 3600e3) : addWorkdays(new Date(), 7);
+  $('#rtDate').textContent = 'Delivery by ' + fDay.format(due) + (R.files.length ? ` · ${plural(R.files.length, 'file', 'files')} ready` : '');
+  $('#rSongs').textContent = R.songs;
+  const total = R.files.reduce((a, f) => a + f.size, 0);
+  $('#fileList').innerHTML = R.files.length ? R.files.slice(0, 12).map(f => `<li><span>${esc(f.name)}</span><span>${fmtSize(f.size)}</span></li>`).join('') + (R.files.length > 12 ? `<li><span>…and ${R.files.length - 12} more</span><span></span></li>` : '') + `<li><b>${plural(R.files.length, 'file', 'files')} · ${fmtSize(total)}</b><button type="button" class="ib-x" data-action="files-clear">Remove all</button></li>` : '';
+}
+function takeFiles(list) { R.files = [...list].slice(0, 200).map(f => ({ name: f.name, size: f.size })); $('#erFiles').textContent = ''; renderRemote(); }
+$('#rFiles').addEventListener('change', e => takeFiles(e.target.files));
+const drop = $('#drop');
+['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => { if (e.dataTransfer && e.dataTransfer.files.length) takeFiles(e.dataTransfer.files); });
+$('#remForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#rName').value.trim(), mail = $('#rMail').value.trim(), link = $('#rLink').value.trim();
+  const fieldErr = (inp, out, msg) => { if (msg) { inp.setAttribute('aria-invalid', 'true'); out.textContent = msg; } else { inp.removeAttribute('aria-invalid'); out.textContent = ''; } return !msg; };
+  const okN = fieldErr($('#rName'), $('#erName'), name ? '' : 'Tell us your name.');
+  const okM = fieldErr($('#rMail'), $('#erMail'), /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail) ? '' : 'Check the email address.');
+  const okF = R.files.length || /^https?:\/\/\S+\.\S+/.test(link);
+  $('#erFiles').textContent = okF ? '' : 'Add your stems or paste a download link.';
+  if (!okN) return $('#rName').focus(); if (!okM) return $('#rMail').focus(); if (!okF) return $('#rLink').focus();
+  const s = SERV.find(x => x.id === R.serv);
+  toast(`Project received (demo): ${esc(s.n.toLowerCase())}, ${plural(R.songs, 'song', 'songs')}. Iker would confirm within 24 h — nothing was uploaded.`);
+  e.target.reset(); R.files = []; R.serv = 'mixmaster'; R.turn = 'std'; R.songs = 3; renderServ(); renderRemote();
+});
+
+/* ================== Records ================== */
+let albFilter = 'All';
+const PAL = [['#C8F03C', '#141412', '#F2EEE4'], ['#FF5A36', '#1A1918', '#F6E7D2'], ['#3047FF', '#F2EEE4', '#101010'], ['#F2C14E', '#173F35', '#F2EEE4'], ['#E7D9FF', '#2B1E5C', '#FF7AC6'], ['#101010', '#E9E4D8', '#FF5A36'], ['#9ED8C6', '#0F2B2E', '#F2C14E']];
+function cover(seed, g) {
+  const r = rng(seed), [a, b, c] = PAL[Math.floor(r() * PAL.length)];
+  let s = `<rect width="100" height="100" fill="${b}"/>`;
+  if (g === 'Rock') { for (let i = 0; i < 8; i++) s += `<rect x="0" y="${(i * 13 + r() * 5).toFixed(1)}" width="100" height="${(2 + r() * 7).toFixed(1)}" fill="${i % 2 ? a : c}" opacity="${(.55 + r() * .45).toFixed(2)}" transform="rotate(${(-8 + r() * 4).toFixed(1)} 50 50)"/>`; }
+  else if (g === 'Pop') { s += `<circle cx="${(35 + r() * 30).toFixed(1)}" cy="${(35 + r() * 30).toFixed(1)}" r="${(24 + r() * 12).toFixed(1)}" fill="${a}"/><circle cx="${(20 + r() * 60).toFixed(1)}" cy="${(20 + r() * 60).toFixed(1)}" r="${(8 + r() * 10).toFixed(1)}" fill="${c}"/>`; }
+  else if (g === 'Electronic') { for (let x = 0; x < 10; x++) for (let y = 0; y < 10; y++) if (r() < .34) s += `<rect x="${x * 10 + 2}" y="${y * 10 + 2}" width="6" height="6" fill="${r() < .5 ? a : c}"/>`; }
+  else if (g === 'Folk') { for (let i = 0; i < 7; i++) { const y = 14 + i * 12; s += `<path d="M0 ${y} Q 25 ${(y - 8 - r() * 8).toFixed(1)} 50 ${y} T 100 ${y}" fill="none" stroke="${i % 2 ? a : c}" stroke-width="${(1.5 + r() * 2.5).toFixed(1)}"/>`; } }
+  else { s += `<rect x="${(10 + r() * 20).toFixed(1)}" y="${(10 + r() * 20).toFixed(1)}" width="${(40 + r() * 20).toFixed(1)}" height="${(40 + r() * 20).toFixed(1)}" fill="${a}"/><line x1="0" y1="${(60 + r() * 30).toFixed(1)}" x2="100" y2="${(15 + r() * 30).toFixed(1)}" stroke="${c}" stroke-width="3"/><circle cx="${(60 + r() * 25).toFixed(1)}" cy="${(60 + r() * 25).toFixed(1)}" r="6" fill="${c}"/>`; }
+  return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`;
+}
+function renderAlbums() {
+  const gens = ['All', 'Rock', 'Pop', 'Electronic', 'Jazz', 'Folk'];
+  $('#albChips').innerHTML = gens.map(g => `<button type="button" class="chip" data-action="alb-filter" data-g="${g}" aria-pressed="${albFilter === g}">${g}<span class="c">${g === 'All' ? RECORDS.length : RECORDS.filter(d => d.g === g).length}</span></button>`).join('');
+  const list = RECORDS.map((d, i) => ({ d, i })).filter(x => albFilter === 'All' || x.d.g === albFilter);
+  $('#albums').innerHTML = list.map(({ d, i }) => `<button type="button" class="alb" data-action="alb" data-i="${i}" aria-label="${esc(d.t)}, by ${esc(d.a)} (${d.y}). View credits">
+    <div class="cv">${cover('alb' + i, d.g)}</div><b>${esc(d.t)}</b><span>${esc(d.a)} · ${d.y} · Room ${d.s}</span></button>`).join('') || '<p class="empty">No records in this genre.</p>';
+}
+function openAlbum(i) {
+  const d = RECORDS[i], room = ROOMS.find(s => s.id === d.s.toLowerCase());
+  $('#dlgAlbT').textContent = d.t;
+  $('#albBody').innerHTML = `<div class="alb-d"><div class="cv">${cover('alb' + i, d.g)}</div><div>
+    <dl><dt>Artist</dt><dd>${esc(d.a)}</dd><dt>Year</dt><dd>${d.y}</dd><dt>Genre</dt><dd>${esc(d.g)}</dd><dt>Room</dt><dd>${esc(room.short)} · ${esc(room.name)}</dd><dt>Tracking</dt><dd>${esc(d.d)}</dd><dt>Producer</dt><dd>${esc(d.p)}</dd><dt>Mixed by</dt><dd>${esc(d.m)}</dd></dl>
+    <p style="color:var(--ink2);margin:16px 0 18px">${esc(d.note)}</p>
+    <button class="btn acc sm" type="button" data-action="alb-listen" data-g="${esc(d.g)}">${ICON.play}Hear something similar</button></div></div>`;
+  $('#dlgAlb').showModal();
+}
+
+/* ================== Gear ================== */
+let gearCat = 'All';
+function hl(text, q) { if (!q) return esc(text); const n = norm(text), i = n.indexOf(q); if (i < 0) return esc(text); return esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length)); }
+function renderGearChips() { const cats = ['All', ...new Set(GEAR.map(g => g[0]))]; $('#gearChips').innerHTML = cats.map(c => `<button type="button" class="chip" data-action="gear-cat" data-c="${c}" aria-pressed="${gearCat === c}">${c}</button>`).join(''); }
+function renderGear() {
+  const q = norm($('#gearQ').value.trim());
+  const list = GEAR.filter(g => (gearCat === 'All' || g[0] === gearCat) && (!q || norm(g.join(' ')).includes(q)));
+  $('#gear').innerHTML = list.map(g => `<div class="g-row"><span class="mono">${esc(g[0])}</span><b>${hl(g[1], q)}</b><span>${hl(g[2], q)}</span></div>`).join('') || '<p class="empty">Nothing here. Try “piano”, “tape” or “valve”.</p>';
+  $('#gearCount').textContent = list.length + ' of ' + GEAR.length;
+}
+
+/* ================== Booking ================== */
+function openBook() {
+  const q = calc(), days = [...B.days].sort();
+  if (!days.length) return;
+  $('#bookSum').innerHTML = `<b>${esc(q.s.short)} · ${esc(q.s.name)}</b> · ${esc(q.j.name)}<br>${days.map(k => esc(fShort.format(new Date(k + 'T12:00:00')))).join(' · ')}<br>Total incl. VAT: <b>${eur(q.total)}</b> · deposit (30%): <b>${eur(Math.round(q.total * .3))}</b>`;
+  ['#fName', '#fMail'].forEach(s => $(s).removeAttribute('aria-invalid')); $('#eName').textContent = ''; $('#eMail').textContent = '';
+  $('#dlgBook').showModal(); setTimeout(() => { if ($('#dlgBook').open) $('#fName').focus(); }, 30);
+}
+$('#bookForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#fName').value.trim(), mail = $('#fMail').value.trim();
+  let ok = true;
+  if (!name) { $('#fName').setAttribute('aria-invalid', 'true'); $('#eName').textContent = 'Tell us your name.'; ok = false; } else { $('#fName').removeAttribute('aria-invalid'); $('#eName').textContent = ''; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { $('#fMail').setAttribute('aria-invalid', 'true'); $('#eMail').textContent = 'Check the email — something’s missing.'; ok = false; } else { $('#fMail').removeAttribute('aria-invalid'); $('#eMail').textContent = ''; }
+  if (!ok) { (name ? $('#fMail') : $('#fName')).focus(); return; }
+  const n = B.days.size, room = ROOMS.find(s => s.id === B.room);
+  B.days.forEach(k => { const a = AV[B.room][k]; if (B.session !== 'pm') a.m = false; if (B.session !== 'am') a.t = false; });
+  B.days.clear(); $('#dlgBook').close(); $('#bookForm').reset(); refreshQuote();
+  toast(`Request sent (demo): ${plural(n, 'day', 'days')} in ${esc(room.short)}. We’d reply within 24 hours.`);
+});
+
+/* ================== Events ================== */
+const go = id => $(id).scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth' });
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-action]'); if (!el) return;
+  const act = el.dataset.action;
+  switch (act) {
+    case 'toggle-play': toggle(); break;
+    case 'hero-play': if (!A.playing) play(); break;
+    case 'track': toggle(+el.dataset.i); break;
+    case 'theme': setTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'); break;
+    case 'menu': { const nav = $('#nav'), open = !nav.classList.contains('open'); nav.classList.toggle('open', open); el.setAttribute('aria-expanded', open); el.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); break; }
+    case 'ab': A.mode = el.dataset.v; applyAB(); uiAB(); if (!A.playing) play(); break;
+    case 'ms': { const ch = el.dataset.ch, k = el.dataset.k; MIX[ch][k] = !MIX[ch][k]; el.setAttribute('aria-pressed', MIX[ch][k]); applyMix(); break; }
+    case 'mix-reset': Object.keys(MIX0).forEach(k => { MIX[k].v = MIX0[k]; if (k !== 'master') { MIX[k].m = false; MIX[k].s = false; } }); renderStrips(); applyMix(); toast('Mix reset.'); break;
+    case 'pick-room': B.room = el.dataset.id; pruneDays(); renderOpts(); refreshQuote(); go('#book'); setTimeout(() => $('#s-' + B.room).focus({ preventScroll: true }), RM.matches ? 0 : 500); break;
+    case 'pkg': { const p = PKGS.find(x => x.id === el.dataset.id); Object.assign(B, { room: 'a', session: 'full', eng: true, back: p.back, mix: true, mas: true, vid: p.vid, songs: p.songs }); pruneDays(); syncExtras(); renderOpts(); refreshQuote(); go('#book');
+      toast(`<b>${esc(p.n)}</b> loaded into the quote. Now pick ${plural(p.days, 'day', 'days')} on the calendar — the package price (${eur(p.p)} + VAT) is applied on confirmation.`); break; }
+    case 'day': { const k = el.dataset.d; if (B.days.has(k)) B.days.delete(k); else { if (B.days.size >= 10) { toast('Max 10 dates per request.'); break; } B.days.add(k); } refreshQuote(); const again = $(`.day[data-d="${k}"]`); if (again) again.focus(); break; }
+    case 'cal-clear': B.days.clear(); refreshQuote(); break;
+    case 'songs': B.songs = Math.min(20, Math.max(1, B.songs + +el.dataset.d)); $('#songs').textContent = B.songs; renderTicket(); break;
+    case 'rsongs': R.songs = Math.min(30, Math.max(1, R.songs + +el.dataset.d)); renderRemote(); break;
+    case 'files-clear': R.files = []; $('#rFiles').value = ''; renderRemote(); break;
+    case 'book': openBook(); break;
+    case 'alb-filter': albFilter = el.dataset.g; renderAlbums(); { const b = $(`#albChips [data-g="${albFilter}"]`); if (b) b.focus(); } break;
+    case 'alb': openAlbum(+el.dataset.i); break;
+    case 'alb-listen': $('#dlgAlb').close(); play(GENRE_TRACK[el.dataset.g] || 0); toast(`Now playing: <b>${esc(TRACKS[A.track].title)}</b> · ${esc(TRACKS[A.track].artist)}`); break;
+    case 'gear-cat': gearCat = el.dataset.c; renderGearChips(); renderGear(); { const b = $(`#gearChips [data-c="${gearCat}"]`); if (b) b.focus(); } break;
+    case 'close': el.closest('dialog').close(); break;
+  }
+});
+$('#nav').addEventListener('click', e => { if (e.target.closest('a')) { $('#nav').classList.remove('open'); const mb = $('.menu-btn'); mb.setAttribute('aria-expanded', 'false'); mb.setAttribute('aria-label', 'Open menu'); } });
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.classList.contains('fader')) { const ch = t.dataset.ch; MIX[ch].v = +t.value; $('#o-' + ch).textContent = t.value; applyMix(); }
+  if (t.id === 'gearQ') renderGear();
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.name === 'room') { B.room = t.value; pruneDays(); refreshQuote(); }
+  else if (t.name === 'session') { const before = B.days.size; B.session = t.value; pruneDays(); refreshQuote(); if (B.days.size < before) toast('We removed dates that don’t have that slot free.'); }
+  else if (t.name === 'serv') { R.serv = t.value; renderRemote(); }
+  else if (t.name === 'turn') { R.turn = t.value; renderRemote(); }
+  else if (t.id === 'xEng') { B.eng = t.checked; renderTicket(); }
+  else if (t.id === 'xBack') { B.back = t.checked; renderTicket(); }
+  else if (t.id === 'xMix') { B.mix = t.checked; renderTicket(); }
+  else if (t.id === 'xMas') { B.mas = t.checked; renderTicket(); }
+  else if (t.id === 'xVid') { B.vid = t.checked; renderTicket(); }
+});
+$$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const nav = $('#nav'); if (nav.classList.contains('open')) { nav.classList.remove('open'); $('.menu-btn').setAttribute('aria-expanded', 'false'); } } });
+
+/* ================== Start ================== */
+applyCredits(); syncThemeBtn(); readColors();
+renderRooms(); renderTracks(); renderStrips(); renderSteps(); renderPkgs(); renderOpts(); refreshQuote(); renderServ(); renderRemote(); renderAlbums(); renderGearChips(); renderGear(); uiPlay(); uiAB();
+sizeScope(); if ('ResizeObserver' in window) new ResizeObserver(sizeScope).observe(scope); else addEventListener('resize', sizeScope);
+if ('IntersectionObserver' in window && !RM.matches) {
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('vis'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.reveal').forEach(r => io.observe(r));
+} else $$('.reveal').forEach(r => r.classList.add('vis'));
+document.addEventListener('visibilitychange', () => { if (document.hidden && A.playing) stop(); });
+})();
+</script>
+</body>
+</html>
